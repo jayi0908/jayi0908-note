@@ -2,23 +2,7 @@
 
 在解决几何问题的过程中，有一个较为常见的构型：
 
-<figure style="text-align: center; margin: 1em 0;">
-  <img 
-    src="../../../assets/images/塞瓦型_default.png" 
-    class="only-light" 
-    alt="塞瓦型" 
-    style="height: 250px; display: inline-block; vertical-align: middle;"
-  >
-  <img 
-    src="../../../assets/images/塞瓦型_slate.png" 
-    class="only-dark" 
-    alt="塞瓦型" 
-    style="height: 250px; display: inline-block; vertical-align: middle;"
-  >
-  <figcaption style="display: block; margin-top: 8px;">
-    <small>塞瓦型</small>
-  </figcaption>
-</figure>
+<ThemeImg name="塞瓦型" alt="塞瓦型" caption="塞瓦型" height="250px" />
 
 $P$ 为 $\triangle A B C$ 内一点，考察 $P A \cdot B C$ 的性质.
 
@@ -42,8 +26,7 @@ $$ \dfrac{P A \cdot B C}{\sin(\angle B P C-\angle B A C)}=\dfrac{P B \cdot A C}{
     
 构造相似形如下：
 
-![](../../../assets/images/Ceva型引理_default.png){class="only-light" style="height: 160px; float: right"}
-![](../../../assets/images/Ceva型引理_slate.png){class="only-dark" style="height: 160px; float: right"}
+<ThemeImg name="Ceva型引理" alt="Ceva型引理" height="160px" float="right" />
 
 其中 $\triangle A B P \sim \triangle A C P'$，故又有 $\triangle A B C \sim \triangle A P P'$，从而：
 
@@ -75,8 +58,7 @@ $$ \dfrac{P A \cdot B C}{\sin(\angle B P C-\angle B A C)}=\dfrac{P C \cdot A B}{
 
 <Admonition type="example" title="例题" :collapsible="false">
 
-![](../../../assets/images/CevaLemma_eg_default.png){class="only-light" style="height: 180px; float: left"}
-![](../../../assets/images/CevaLemma_eg_slate.png){class="only-dark" style="height: 180px; float: left"}
+<ThemeImg name="CevaLemma_eg" alt="Ceva型引理例题" height="180px" float="left" />
 
 <span id="小黑题"></span>
 $P$ 为 $\triangle A B C$ 外接圆上一动点，$I_1$ 和 $I_2$ 为 $\triangle A B P$ 和 $\triangle B C P$ 的旁心，证明：$\triangle I_1 I_2 P$ 的外接圆过不依赖于 $P$ 的定点.

@@ -1,14 +1,21 @@
-# Chapter 1: Introduction
+---
+title: "Chapter 1: Introduction"
+status: done
+order: 1
+tags: [密码学, 三大原则]
+sidebar: true
+collapsed: false
+---
+
+# Chapter 1: 引言
 
 ::: info What is Cryptography
 **Cryptography**, or **cryptology**, is the practice and study of techniques for secure communication in the presence of adversarial behavior. More generally, cryptography is about constructing and analyzing protocols that prevent third parties or the public from reading private messages. —— Wikipedia
 
-密码学，或称密码学，是在对抗行为存在的情况下，进行安全通信技术的实践和研究. 更广泛地说，密码学是构建和分析防止第三方或公众阅读私有消息的协议. 
+密码学，是在对抗行为存在的情况下，进行安全通信技术的实践和研究. 更广泛地说，密码学是构建和分析防止第三方或公众阅读私有消息的协议. 
 :::
 
 密码学分为两大类：**经典密码学**和**现代密码学**. 经典密码学更像是一种启发式（Heuristic）的艺术，设计者依靠直觉构建复杂的算法，如果没被破解，就认为它是安全的. 书中以凯撒密码和 Vigenère 密码为例，展示了经典密码学的特点和局限性. 
-
-<!-- TODO: 添加有关维吉尼亚密码的例题和展示，后续添加自定义 vue 模块 -->
 
 经典密码学实际上基本等同于加密(encryption)，也就是将明文(plaintext)转换为密文(ciphertext)的过程，密文通过解密(decryption)还原为明文才能被阅读，这需要借助一个秘密代码用于转换明文和密文，也就是所谓的密钥(key). 现代密码学将这一过程标准化为“私钥加密”(private-key encryption)：两方需要沟通信息 $m$，但是存在窃听者(eavesdropper)，可以监听双方的通信，为了避免明文泄露，双方事先共享一个密钥 $k$，发送方使用 $k$ 将 $m$ 加密成密文 $c$，接收方使用 $k$ 将 $c$ 解密成 $m$. 这一加密方案(encryption scheme)的特点是使用同一个密钥进行加密和解密，因此又称为对称加密(symmetric encryption). 为了后续的形式化，我们用如下的元组来定义一个私钥加密方案：
 

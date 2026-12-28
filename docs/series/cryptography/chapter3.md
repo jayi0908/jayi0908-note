@@ -1,4 +1,13 @@
-# Chapter 3: Private-Key Encryption
+---
+title: "Chapter 3: Private-Key Encryption"
+status: wip
+order: 3
+tags: [密码学, 计算安全, 语义安全]
+sidebar: true
+collapsed: false
+---
+
+# Chapter 3: 私钥加密
 
 上一讲中提到，完善保密加密方案虽然在理论上是可行的，但是其要求的条件非常严苛，实际应用也存在诸多问题. 为了解决这些问题，我们可以对条件进行放宽，允许加密方案在某些情况下可能会泄露部分信息，但是这种泄露必须是可控的，这就是本讲要提到的也是现代密码学非常重要的概念：**计算安全(Computational Security)**.
 

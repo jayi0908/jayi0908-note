@@ -5,8 +5,7 @@
 ## 等差幂线定理
 
 ::: thm 等差幂线定理
-![](../../../assets/images/dengchami_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/dengchami_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="dengchami" alt="等差幂线" height="150px" float="left" />
 
 如图，则有：
 
@@ -24,8 +23,7 @@ $$ AB\perp CD\iff AC^2-BC^2=AD^2-CD^2. $$
 ## 斯特瓦尔特定理
 
 ::: thm 斯特瓦尔特定理
-![](../../../assets/images/fen_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/fen_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="fen" alt="分角定理示意图" height="150px" float="left" />
 
 如图，则有：
 
@@ -51,8 +49,7 @@ $$\begin{aligned} AD^2 &=(\overrightarrow{AB}+\overrightarrow{BD})(\overrightarr
 ## 托勒密定理
 
 ::: thm 托勒密定理
-![](../../../assets/images/ptolemy_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/ptolemy_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="ptolemy" alt="托勒密定理" height="150px" float="left" />
 
 如图，则有：
 

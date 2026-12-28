@@ -5,8 +5,7 @@
 ## 共边比例定理
 
 ::: thm 共边比例定理
-![](../../../assets/images/fen_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/fen_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="fen" alt="分角定理示意图" height="150px" float="left" />
 如图，$\triangle ABC$ 及 $BC$ 边上一点 $D$，有：
 $$ \dfrac{BD}{DC}=\dfrac{S_{\triangle ABD}}{S_{\triangle ADC}}. $$
 
@@ -19,8 +18,7 @@ $$ \dfrac{BD}{DC}=\dfrac{S_{\triangle ABD}}{S_{\triangle ADC}}. $$
 
 ::: thm 分角定理
 
-![](../../../assets/images/fen_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/fen_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="fen" alt="分角定理示意图" height="150px" float="left" />
 (<s>对还是这张图</s>)
 
 如图，$\triangle ABC$ 及 $BC$ 边上一点 $D$，有：
@@ -53,13 +51,7 @@ $$\dfrac{B D}{D C} \cdot \dfrac{C E}{E A} \cdot \dfrac{A F}{F B}=\dfrac{[ABP]}{[
 充分性：用同一法+必要性的证明即可.
 :::
 
-<figure style="text-align: center;">
-<img src="../../../assets/images/ceva_default.png" class="only-light" alt="塞瓦定理" style="height: 250px">
-<img src="../../../assets/images/ceva_slate.png" class="only-dark" alt="塞瓦定理" style="height: 250px">
-<!-- <figcaption> -->
-<small>多种形式的Ceva定理</small>
-<!-- </figcaption> -->
-</figure>
+<ThemeImg name="ceva" alt="塞瓦定理" caption="多种形式的Ceva定理" height="250px" />
 
 将边的分比用分角定理改为分角，则可得到角元塞瓦定理：
 
@@ -84,8 +76,7 @@ $A D,B E,C F$ 三线共点或两两平行 $\iff$ $\dfrac{\sin \angle B A D}{\sin
 
 <Admonition type="example" title="角元塞瓦定理的抛瓦" :collapsible="true">
 
-![](../../../assets/images/ceva_eg_default.png){class="only-light" style="max-width: 100%; height: auto; float: left; flex: 1; max-width: 40%;"}
-![](../../../assets/images/ceva_eg_slate.png){class="only-dark" style="max-width: 100%; height: auto; float: left; flex: 1; max-width: 40%;"}
+<ThemeImg name="ceva_eg" alt="角元塞瓦定理例题" height="auto" float="left" maxWidth="40%" imgStyle="flex: 1" />
 
 如图，两圆 $\Gamma_1,\Gamma_2$ 交于 $A,B$ 两点，点 $C,D$ 分别在 $\Gamma_1,\Gamma_2$ 上且线段 $CD$ 与 $\Gamma_1$ 的第二个交点为 $E$，直线 $BC$ 与 $\Gamma_2$ 的第二个交点为 $F$，直线 $DF$ 与 $EB$ 交于点 $G$，直线 $CG$ 与 $AB$ 交于点 $P$，求证：若 $E$ 为 $CD$ 的中点，则直线 $PF$ 与 $CA$ 的交点 $Q$ 在圆 $\Gamma_2$ 上.
 
@@ -130,8 +121,7 @@ $$\begin{aligned}-\dfrac{2CE}{CD}\sin B\sin\beta&=2\sin(A+\alpha)\sin(C-\beta-\a
 ## 张角定理
 
 ::: thm 张角定理
-![](../../../assets/images/fen_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/fen_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="fen" alt="分角定理示意图" height="150px" float="left" />
 
 如图，$\triangle ABC$ 及一点 $D$，有：
 

@@ -1,4 +1,13 @@
-# Chapter 2: Perfectly Secret Encryption
+---
+title: "Chapter 2: Perfectly Secret Encryption"
+status: done
+order: 2
+tags: [密码学, 完善保密]
+sidebar: true
+collapsed: false
+---
+
+# Chapter 2: 完善保密加密
 
 结束了第一章关于密码学哲学基础和历史回顾的学习，我们正式进入现代密码学的第一个主题：**完善保密(perfect secrecy)**，它是密码学中一个非常重要的概念，描述了一个加密方案在理论上达到的最高安全水平.
 

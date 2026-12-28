@@ -19,8 +19,7 @@ $$ \dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R. $$
   <div label="共边比例定理">
 
 ::: thm 共边比例定理
-![](../../../assets/images/fen_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/fen_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="fen" alt="分角定理示意图" height="150px" float="left" />
 如图，$\triangle ABC$ 及 $BC$ 边上一点 $D$，有：
 $$ \dfrac{BD}{DC}=\dfrac{S_{\triangle ABD}}{S_{\triangle ADC}}. $$
 
@@ -40,8 +39,7 @@ $$ \dfrac{S_{\triangle ABD}}{S_{\triangle ADC}}=\dfrac{\frac12 BD\times c\sin B}
 
 ::: thm 分角定理
 
-![](../../../assets/images/fen_default.png){class="only-light" style="height: 150px; float: left"}
-![](../../../assets/images/fen_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="fen" alt="分角定理示意图" height="150px" float="left" />
 (<s>对还是这张图</s>)
 
 如图，$\triangle ABC$ 及 $BC$ 边上一点 $D$，有：

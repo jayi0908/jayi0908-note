@@ -10,3 +10,5 @@ docs/.vitepress/cache
 
 .vercel
 .env*.local
+
+scripts

@@ -5,6 +5,7 @@ import markdownItAttrs from 'markdown-it-attrs'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
+import { generateSidebar } from './sidebar'
 
 // 定义标题映射表的类型
 const titles: Record<string, string> = {
@@ -39,109 +40,14 @@ export default defineConfig({
       { text: 'Misc', link: '/misc/' }
     ],
 
-    sidebar: {
-      '/series/': [
-        {
-          text: '三角函数未竟之美',
-          link: '/series/trigonometry/index',
-          collapsed: false,
-          items: [
-            { text: '为何用三角法', link: '/series/trigonometry/Why_tri/about' },
-            { 
-              text: '实用工具拾遗',
-              link: '/series/trigonometry/Useful_Tools/index',
-              collapsed: true,
-              items: [
-                { text: '和差化积', link: '/series/trigonometry/Useful_Tools/sum2product' },
-                { text: '变相同一法', link: '/series/trigonometry/Useful_Tools/another_equal' },
-                { text: '余切联合技术', link: '/series/trigonometry/Useful_Tools/cot' },
-                { text: '合分比技术', link: '/series/trigonometry/Useful_Tools/mean_proportionals' }
-              ]
-            },
-            {
-              text: '正弦定理杂谈',
-              link: '/series/trigonometry/Sine_Law/index',
-              collapsed: true,
-              items: [
-                { text: '奠基性的正弦定理', link: '/series/trigonometry/Sine_Law/sine' },
-                { text: '正弦定理系', link: '/series/trigonometry/Sine_Law/more_sine' }
-              ]
-            },
-            {
-              text: '余弦定理杂谈',
-              link: '/series/trigonometry/Cosine_Law/index',
-              collapsed: true,
-              items: [
-                { text: '补充性的余弦定理', link: '/series/trigonometry/Cosine_Law/cosine' },
-                { text: '余弦定理系', link: '/series/trigonometry/Cosine_Law/more_cosine' }
-              ]
-            },
-            {
-              text: '三角联合定理',
-              link: '/series/trigonometry/TIT/tit',
-              collapsed: true,
-              items: [
-                { text: '三角联合定理', link: '/series/trigonometry/TIT/tit' },
-                { text: '基于“消点”的三角法底层展开', link: '/series/trigonometry/TIT/expansion' }
-              ]
-            },
-            {
-              text: '基本构型补全',
-              link: '/series/trigonometry/Basic_Cons/cons',
-              collapsed: true,
-              items: [
-                { text: 'TIT的最后几块拼图(?)', link: '/series/trigonometry/Basic_Cons/cons' },
-                { text: '圆相切', link: '/series/trigonometry/Basic_Cons/tangentcirc' },
-                { text: '塞瓦型补充', link: '/series/trigonometry/Basic_Cons/more_ceva' }
-              ]
-            },
-            {
-              text: '杂项',
-              link: '/series/trigonometry/Others/others'
-            }
-          ]
-        },
-        {
-          text: '现代密码学导论',
-          link: '/series/cryptography/index',
-          collapsed: false,
-          items: [
-            { text: 'Chapter 1', link: '/series/cryptography/chapter1' },
-            { text: 'Chapter 2', link: '/series/cryptography/chapter2' },
-            { text: 'Chapter 3', link: '/series/cryptography/chapter3' },
-            { text: 'Chapter 4', link: '/series/cryptography/chapter4' },
-            { text: 'Chapter 5', link: '/series/cryptography/chapter5' },
-          ]
-        }
-      ],
-      '/misc/': [
-        {
-          text: '杂项',
-          link: '/misc/index',
-          collapsed: false,
-          items: [
-            { 
-              text: 'Music Player', 
-              link: '/misc/rythms/',
-              collapsed: true,
-              items: [
-                { text: '网易云音乐', link: '/misc/rythms/get/music123' },
-                { text: '哔哩哔哩', link: '/misc/rythms/get/bili' }
-              ]
-            },
-            {
-              text: 'Mac Helper',
-              link: '/misc/mac/',
-              collapsed: true,
-              items: [
-                { text: '获取 Mac 软件', link: '/misc/mac/software/' },
-                { text: '节约存储空间', link: '/misc/mac/storage/' },
-                { text: '在 Mac 上玩游戏', link: '/misc/mac/game/' }
-              ]
-            }
-          ]
-        }
-      ]
+    sidebar: generateSidebar(),
+
+    lastUpdated: {
+      text: '最后更新',
+      formatOptions: {
+        dateStyle: 'short',
+        timeStyle: 'short'
+      }
     },
 
     socialLinks: [
@@ -251,7 +157,7 @@ export default defineConfig({
   vite: {
     plugins: [
       Components({
-        dirs: ['.vitepress/theme/components'], // 确保组件目录被扫描
+        dirs: ['.vitepress/components'], // 自动扫描并按需引入自定义 Vue 组件
         extensions: ['vue', 'md'],
         include: [/\.vue$/, /\.vue\?vue/, /\.md$/],
         resolvers: [IconsResolver({ prefix: 'icon' })]

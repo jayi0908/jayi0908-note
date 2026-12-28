@@ -3,8 +3,7 @@
 基于相切的定义进行的证明不再赘述，这里我想引入一个重要的定理：开世定理.
 
 ::: thm 开世定理
-![](../../../assets/images/casey_default.png){class="only-light" style="height: 180px; float: left"}
-![](../../../assets/images/casey_slate.png){class="only-dark" style="height: 180px; float: left"}
+<ThemeImg name="casey" alt="凯西定理" height="180px" float="left" />
 
 如图，$\odot o_1$,$\odot o_2$, $\odot o_3$,$\odot o_4$ 是四个内切于 $\odot o$ 的圆，$t_{i j}$ 为 $\odot o_i$ 与 $\odot o_j$ 的外公切线的长($\forall i \neq j$)，那么有：
 $$ t_{1 2}t_{3 4}+t_{1 4}t_{2 3}=t_{1 3}t_{2 4}. $$
@@ -45,8 +44,7 @@ $$ \begin{aligned} t_{12}t_{34}+t_{1 4}t_{2 3}&=\sqrt{\dfrac{(R-R_1)(R-R_2)(R-R_
 
 值得一提的是，开世定理的退化情形也成立，当四个圆均退化成点时即为托勒密定理；而只有三个圆退化为点时即有如下结论：
 ::: thm 退化的开世定理
-![](../../../assets/images/backcasey_default.png){class="only-light" style="height: 180px; float: left"}
-![](../../../assets/images/backcasey_slate.png){class="only-dark" style="height: 180px; float: left"}
+<ThemeImg name="backcasey" alt="凯西定理逆定理" height="180px" float="left" />
 
 $A,B,C$ 为 $\odot O$ 上任意三点，$t_1,t_2,t_3$ 为 $A,B,C$ 到 $\odot O_1$ 的切线长，则有：
 

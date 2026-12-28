@@ -441,3 +441,8 @@ strong, b {
   font-weight: bold;
   text-shadow: 0.35px 0 0.35px currentColor;
 }
+
+/* 文档内图片默认可点击放大预览 */
+.vp-doc img:not([data-no-zoom="true"]) {
+  cursor: zoom-in;
+}

@@ -73,8 +73,7 @@ $$\begin{aligned} a^2&=(b\cos C+c\cos B)^2 \\
 </div>
 <div label="不需要科学上网的版本">
 
-![](../../../assets/images/s2+c2=1_default.png){class="only-light" style="height: 300px;"}
-![](../../../assets/images/s2+c2=1_slate.png){class="only-dark" style="height: 300px;"}
+<ThemeImg name="s2+c2=1" alt="勾股定理三角形式" height="300px" />
 
 利用诱导公式可知，只需证明对 $\forall\, \alpha \in (0,\dfrac{\pi}{4}]$，$\sin^2 \alpha+\cos^2\alpha=1$.  
 

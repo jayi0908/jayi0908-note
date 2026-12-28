@@ -3,8 +3,7 @@
 变相同一法指的是：
 
 ::: thm 变相同一法
-![共边比例定理](../../../assets/images/变相同一法_default.png){class="only-light" style="height: 150px; float: left"}
-![共边比例定理](../../../assets/images/变相同一法_slate.png){class="only-dark" style="height: 150px; float: left"}
+<ThemeImg name="变相同一法" alt="共边比例定理" height="150px" float="left" />
 
 如图，则有
 

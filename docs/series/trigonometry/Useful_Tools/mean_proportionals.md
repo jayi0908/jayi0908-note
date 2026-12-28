@@ -11,8 +11,7 @@ $$ \dfrac{a}{b}=\dfrac{c}{d} \iff \dfrac{a}{b} = \dfrac{c}{d} = \dfrac{a + c}{b 
 
 <Admonition type="example" title="合分比技术的例子" :collapsible="true">
 
-![](../../../assets/images/hefenbi_default.png){class="only-light" style="max-width: 100%; height: auto; float: left; flex: 1; max-width: 40%;"}
-![](../../../assets/images/hefenbi_slate.png){class="only-dark" style="max-width: 100%; height: auto; float: left; flex: 1; max-width: 40%;"}
+<ThemeImg name="hefenbi" alt="合分比技术例题" height="auto" float="left" maxWidth="40%" imgStyle="flex: 1" />
 
 如图，在锐角 $\triangle ABC$ 中，$AB>AC$，$H$ 为垂心，$AM$ 为中线，$BE,CF$ 是高，$D$ 在 $BC$ 边上，满足 $\angle CAD=\angle BAM$ 与 $\angle ADH=\angle MAH$，求证：$EF$ 平分线段 $AD$.
 
