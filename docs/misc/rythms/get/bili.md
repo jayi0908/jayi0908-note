@@ -14,9 +14,9 @@ const onAudioLoaded = (data) => {
 
 # Bilibili 纯音频获取
 
-通过"https://bilibili.com/video/BV1GJ411x7h7"这样的链接可以访问网页端的B站视频，这里的参数就是标识视频的 BVID
+通过"https://bilibili.com/video/BV1GJ411x7h7"这样的链接可以访问网页端的B站视频，支持直接输入 BVID、粘贴视频链接或分享文案.
 
-<BiliImporter @loaded="onAudioLoaded" />目前只支持视频音源的导入，番剧、专栏等其他类型的 BV 暂不支持.
+<BiliImporter @loaded="onAudioLoaded" />目前只支持视频音源的导入，番剧、专栏等其他类型的链接暂不支持.
 
 ---
 

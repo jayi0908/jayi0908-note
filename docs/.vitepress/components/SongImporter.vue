@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const emit = defineEmits(['loaded'])
 
@@ -7,6 +7,42 @@ const showModal = ref(false)
 const inputId = ref('')
 const loading = ref(false)
 const errorMsg = ref('')
+
+const parseNeteaseId = (raw) => {
+  const text = raw.trim()
+  if (!text) return { error: '请输入歌曲 ID 或网易云音乐链接' }
+
+  if (/^\d+$/.test(text)) return { id: text }
+
+  if (/163cn\.tv/i.test(text)) {
+    return { error: '暂不支持直接解析 163cn.tv 短链，请先在浏览器打开后复制完整链接或数字 ID' }
+  }
+
+  if (/music\.163\.com\/(?:#\/|m\/)?(playlist|album|artist|dj|djradio|radio|program|mv)\b/i.test(text)) {
+    return { error: '目前仅支持网易云单曲链接或数字 ID，暂不支持歌单、专辑等链接' }
+  }
+
+  const queryMatch = text.match(/music\.163\.com\/(?:#\/|m\/)?song\?(?:[^#\s]*&)?id=(\d+)/i)
+  if (queryMatch) return { id: queryMatch[1] }
+
+  const pathMatch = text.match(/music\.163\.com\/(?:#\/|m\/)?song\/(\d+)/i)
+  if (pathMatch) return { id: pathMatch[1] }
+
+  if (/163\.com/i.test(text)) {
+    const fallbackMatch = text.match(/[?&]id=(\d+)/i)
+    if (fallbackMatch) return { id: fallbackMatch[1] }
+  }
+
+  return { error: '未识别到有效的网易云单曲 ID 或链接，请检查输入格式' }
+}
+
+const parsedPreview = computed(() => {
+  const text = inputId.value.trim()
+  if (!text) return null
+  const parsed = parseNeteaseId(text)
+  if (parsed.id && parsed.id !== text) return parsed.id
+  return null
+})
 
 const openModal = () => {
   showModal.value = true
@@ -16,10 +52,15 @@ const openModal = () => {
 
 // 核心逻辑：使用 Meting API (专为静态博客设计)
 const fetchSongData = async () => {
-  if (!inputId.value) return
-  
-  // 去除可能误复制的空格
-  const id = inputId.value.trim()
+  if (!inputId.value.trim()) return
+
+  const parsed = parseNeteaseId(inputId.value)
+  if (!parsed.id) {
+    errorMsg.value = '❌ ' + parsed.error
+    return
+  }
+
+  const id = parsed.id
   
   loading.value = true
   errorMsg.value = ''
@@ -103,18 +144,23 @@ const fetchSongData = async () => {
   <div v-if="showModal" class="modal-overlay" @click.self="showModal = false">
     <div class="modal-content">
       <h3>导入网易云音乐</h3>
-      <p class="hint">请输入数字 ID (推荐使用非 VIP 歌曲测试)</p>
+      <p class="hint">请输入数字 ID 或直接粘贴网易云单曲链接/分享文案</p>
       
       <div class="input-group">
         <input 
           v-model="inputId" 
           type="text" 
-          placeholder="例如: 1311319929" 
+          placeholder="例如: 1311319929 或 https://music.163.com/#/song?id=..." 
+          @input="errorMsg = ''"
           @keyup.enter="fetchSongData"
         >
         <button :disabled="loading" @click="fetchSongData">
           {{ loading ? '获取中...' : '确定' }}
         </button>
+      </div>
+
+      <div v-if="parsedPreview" class="parsed-hint">
+        已识别歌曲 ID：<strong>{{ parsedPreview }}</strong>
       </div>
       
       <div v-if="errorMsg" class="error-box">
@@ -154,7 +200,7 @@ const fetchSongData = async () => {
   padding: 24px;
   border-radius: 12px;
   width: 90%;
-  max-width: 400px;
+  max-width: 440px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.5);
   border: 1px solid #444;
   text-align: center;
@@ -196,6 +242,13 @@ button {
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.parsed-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #73d13d;
+  text-align: left;
 }
 
 .error-box {

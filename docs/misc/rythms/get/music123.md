@@ -15,7 +15,7 @@ const onSongLoaded = (data) => {
 
 # 自行获取
 
-通过"https://music.163.com/#/song?id=473403182"这样的链接可以访问网页端的网易云音乐，这里的参数就是标识歌曲的 ID，<SongImporter @loaded="onSongLoaded" />一下来获取自己想要的歌曲和歌词.
+通过"https://music.163.com/#/song?id=473403182"这样的链接可以访问网页端的网易云音乐，支持直接输入歌曲 ID、粘贴单曲链接或分享文案，<SongImporter @loaded="onSongLoaded" />一下来获取自己想要的歌曲和歌词.
 
 目前仅支持单曲的获取，以及公开歌单内的单曲获取，私密歌单和专辑内的歌曲暂不支持.
 
@@ -36,7 +36,7 @@ const onSongLoaded = (data) => {
     :title="fetchedSong.title"
     :artist="fetchedSong.artist"
     :cover="fetchedSong.cover"
-    :audioUrl="fetchedSong.url"   :from="fetchedSong.from"
+    :from="fetchedSong.from"
   />
 
   <div class="lyrics-box">

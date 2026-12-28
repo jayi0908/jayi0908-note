@@ -14,6 +14,69 @@ const props = defineProps({
 const WORKER_URL = 'https://bili-audio-proxy.jayi0908.cn' 
 const CORS_PROXY_URL = 'https://music123-proxy.jayi0908.cn'
 
+const isAudioResponse = (res) => {
+  const ct = (res.headers.get('content-type') || '').toLowerCase()
+  return !ct.includes('text/html') && !ct.includes('application/json') && !ct.includes('text/plain')
+}
+
+const fetchValidAudioBuffer = async (candidates, fetchOptions = {}) => {
+  let lastError = '无法获取音频流'
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, fetchOptions)
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => null)
+        lastError = errBody?.error || `无法获取音频流 (${res.status})`
+        continue
+      }
+      if (!isAudioResponse(res)) {
+        lastError = '接口返回了非音频内容（可能是 VIP、无版权或被风控拦截）'
+        continue
+      }
+      const buffer = await res.arrayBuffer()
+      if (buffer.byteLength < 500 * 1024) {
+        lastError = '获取到的音频过小，可能是试听片段或被拦截'
+        continue
+      }
+      return buffer
+    } catch (err) {
+      lastError = err?.message || lastError
+    }
+  }
+  throw new Error(lastError)
+}
+
+const resolveNeteaseCandidates = async (id, explicitUrl) => {
+  const candidates = []
+
+  if (explicitUrl) {
+    candidates.push(explicitUrl)
+    if (!explicitUrl.includes(WORKER_URL) && !explicitUrl.includes(CORS_PROXY_URL)) {
+      candidates.push(`${CORS_PROXY_URL}/?url=${encodeURIComponent(explicitUrl)}`)
+    }
+    return candidates
+  }
+
+  // 1. 优先尝试自有 Vercel 代理（Node.js 不剥离 X-Real-IP）解析直链，前端直连 m*.music.126.net
+  try {
+    const res = await fetch(`${WORKER_URL}/?action=netease&id=${encodeURIComponent(id)}`)
+    if (res.ok) {
+      const data = await res.json()
+      if (data?.url) candidates.push(data.url)
+    }
+  } catch {
+    // 忽略并走兜底源
+  }
+
+  // 2. 兜底：Meting 直链跳转（响应自带 Access-Control-Allow-Origin: *）
+  candidates.push(`https://api.injahow.cn/meting/?server=netease&type=url&id=${encodeURIComponent(id)}`)
+
+  // 3. 最终兜底：经代理转发 outer/url
+  candidates.push(`${CORS_PROXY_URL}/?url=${encodeURIComponent(musicUrl.value)}`)
+
+  return candidates
+}
+
 const customCoverUrl = ref(props.cover)
 watch(() => props.cover, (newVal) => {
   customCoverUrl.value = newVal
@@ -35,20 +98,17 @@ const downloadSong = async () => {
   downloadMsg.value = { type: '', text: '' }
 
   try {
-    const targetAudioUrl = musicUrl.value
-    let proxyAudioUrl = targetAudioUrl
-
-    if (!targetAudioUrl.includes(WORKER_URL) && !targetAudioUrl.includes(CORS_PROXY_URL)) {
-       proxyAudioUrl = `${CORS_PROXY_URL}/?url=${encodeURIComponent(targetAudioUrl)}`
-    }
-    
     // 1. 获取音频流
-    const audioRes = await fetch(proxyAudioUrl)
-    if (!audioRes.ok) throw new Error('无法获取音频流')
-    const audioBuffer = await audioRes.arrayBuffer()
-
-    if (audioBuffer.byteLength < 500 * 1024) {
-      throw new Error('获取到的音频过小，可能被拦截')
+    let audioBuffer
+    if (props.from === 'bilibili') {
+      // B站代理 CDN 要求携带 Range 头
+      audioBuffer = await fetchValidAudioBuffer(
+        [musicUrl.value],
+        { headers: { Range: 'bytes=0-' } }
+      )
+    } else {
+      const candidates = await resolveNeteaseCandidates(props.id, props.audioUrl)
+      audioBuffer = await fetchValidAudioBuffer(candidates)
     }
 
     // 2. 核心分流逻辑

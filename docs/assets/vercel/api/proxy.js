@@ -7,10 +7,65 @@ const BILI_HEADERS = {
 };
 
 const BVID_RE = /^BV[0-9A-Za-z]{10}$/;
+const NETEASE_ID_RE = /^\d+$/;
 const COOKIE_TTL_MS = 60 * 60 * 1000;
+const CN_IPS = ['114.114.114.114', '211.161.244.70', '118.88.88.88'];
 
 let cachedCookie = '';
 let cachedCookieAt = 0;
+
+function pickCnIp() {
+  return process.env.CN_IP || CN_IPS[Math.floor(Math.random() * CN_IPS.length)];
+}
+
+function buildNeteaseHeaders() {
+  const ip = pickCnIp();
+  return {
+    'User-Agent': BILI_HEADERS['User-Agent'],
+    'Referer': 'https://music.163.com/',
+    'Cookie': 'os=pc; appver=2.9.7',
+    'X-Real-IP': ip,
+    'X-Forwarded-For': ip,
+  };
+}
+
+async function resolveNeteaseUrl(id) {
+  // 1. 优先用 player/url API（可拿 320kbps 高音质直链）
+  const apiRes = await fetch(
+    `https://music.163.com/api/song/enhance/player/url?ids=[${id}]&br=320000`,
+    { headers: buildNeteaseHeaders() }
+  );
+  if (apiRes.ok) {
+    const json = await apiRes.json().catch(() => null);
+    const track = json?.data?.[0];
+    if (track?.code === 200 && track?.url) {
+      return {
+        url: track.url.replace(/^http:/, 'https:'),
+        br: track.br,
+        size: track.size,
+        type: track.type || 'mp3',
+      };
+    }
+  }
+
+  // 2. 兜底用 outer/url 手动接 302 Location（过滤非音频跳转）
+  const outerRes = await fetch(
+    `https://music.163.com/song/media/outer/url?id=${id}.mp3`,
+    {
+      headers: buildNeteaseHeaders(),
+      redirect: 'manual',
+    }
+  );
+  const location = outerRes.headers.get('location');
+  if (location && /music\.126\.net/i.test(location)) {
+    return {
+      url: location.replace(/^http:/, 'https:'),
+      type: 'mp3',
+    };
+  }
+
+  return null;
+}
 
 async function getBiliCookie() {
   if (process.env.BILI_COOKIE) return process.env.BILI_COOKIE;
@@ -108,8 +163,25 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const bvid = typeof req.query.bvid === 'string' ? req.query.bvid.trim() : '';
   const action = typeof req.query.action === 'string' ? req.query.action : 'audio';
+
+  if (action === 'netease') {
+    const id = typeof req.query.id === 'string' ? req.query.id.trim() : '';
+    if (!NETEASE_ID_RE.test(id)) {
+      return res.status(400).json({ error: 'Missing or invalid Netease song id' });
+    }
+    try {
+      const result = await resolveNeteaseUrl(id);
+      if (!result) {
+        return res.status(404).json({ error: '未解析到可用音频直链（可能是 VIP、无版权或被地区限制）' });
+      }
+      return res.status(200).json(result);
+    } catch (e) {
+      return res.status(502).json({ error: e?.message || 'Failed to resolve Netease URL' });
+    }
+  }
+
+  const bvid = typeof req.query.bvid === 'string' ? req.query.bvid.trim() : '';
 
   if (!bvid) return res.status(400).json({ error: 'Missing bvid' });
   if (!BVID_RE.test(bvid)) return res.status(400).json({ error: 'Invalid bvid format' });
@@ -147,10 +219,11 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: 'No audio track found for this video' });
     }
 
-    const audioHeaders = { ...requestHeaders };
-    if (req.headers.range) {
-      audioHeaders.Range = req.headers.range;
-    }
+    // B站 CDN 要求携带 Range 头，缺省时可能返回 403
+    const audioHeaders = {
+      ...requestHeaders,
+      Range: req.headers.range || 'bytes=0-',
+    };
 
     let audioStream = null;
     let fallbackContentType = 'audio/mp4';

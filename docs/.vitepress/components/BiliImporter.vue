@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const emit = defineEmits(['loaded'])
 
@@ -10,6 +10,34 @@ const errorMsg = ref('')
 
 const WORKER_URL = 'https://bili-audio-proxy.jayi0908.cn' 
 
+const parseBiliId = (raw) => {
+  const text = raw.trim()
+  if (!text) return { error: '请输入 BVID 或 B站视频链接' }
+
+  const bvMatch = text.match(/(?:^|[^0-9A-Za-z])(BV[0-9A-Za-z]{10})(?=$|[^0-9A-Za-z])/i)
+  if (bvMatch) {
+    return { bvid: 'BV' + bvMatch[1].slice(2) }
+  }
+
+  if (/b23\.tv/i.test(text)) {
+    return { error: '暂不支持直接解析 b23.tv 短链，请先在浏览器打开后复制包含 BV 号的完整链接' }
+  }
+
+  if (/bilibili\.com\/(bangumi|read|opus|audio|cheese)\b/i.test(text)) {
+    return { error: '目前仅支持 B站普通视频链接或 BV 号，暂不支持番剧、专栏等' }
+  }
+
+  return { error: '未识别到有效的 BV 号，请检查链接或 BVID 是否正确' }
+}
+
+const parsedPreview = computed(() => {
+  const text = inputBvid.value.trim()
+  if (!text) return null
+  const parsed = parseBiliId(text)
+  if (parsed.bvid && parsed.bvid !== text) return parsed.bvid
+  return null
+})
+
 const openModal = () => {
   showModal.value = true
   inputBvid.value = ''
@@ -17,9 +45,15 @@ const openModal = () => {
 }
 
 const fetchBiliData = async () => {
-  if (!inputBvid.value) return
-  
-  const bvid = inputBvid.value.trim()
+  if (!inputBvid.value.trim()) return
+
+  const parsed = parseBiliId(inputBvid.value)
+  if (!parsed.bvid) {
+    errorMsg.value = '❌ ' + parsed.error
+    return
+  }
+
+  const bvid = parsed.bvid
   loading.value = true
   errorMsg.value = ''
   
@@ -68,24 +102,29 @@ const fetchBiliData = async () => {
 
 <template>
   <span class="search-trigger">
-    输入<span class="highlight" @click="openModal">BVID</span>导入该视频的音源.
+    输入<span class="highlight" @click="openModal">BVID 或链接</span>导入该视频的音源.
   </span>
 
   <div v-if="showModal" class="modal-overlay" @click.self="showModal = false">
     <div class="modal-content">
       <h3>导入 Bilibili 音源</h3>
-      <p class="hint">请输入 B站视频 的 BV 号</p>
+      <p class="hint">请输入 BV 号或直接粘贴 B站视频链接/分享文案</p>
       
       <div class="input-group">
         <input 
           v-model="inputBvid" 
           type="text" 
-          placeholder="例如: BV1GJ411x7h7" 
+          placeholder="例如: BV1GJ411x7h7 或 https://www.bilibili.com/video/BV..." 
+          @input="errorMsg = ''"
           @keyup.enter="fetchBiliData"
         >
         <button :disabled="loading" @click="fetchBiliData">
           {{ loading ? '解析中...' : '确定' }}
         </button>
+      </div>
+
+      <div v-if="parsedPreview" class="parsed-hint">
+        已识别 BVID：<strong>{{ parsedPreview }}</strong>
       </div>
       
       <div v-if="errorMsg" class="error-box">
@@ -126,7 +165,7 @@ const fetchBiliData = async () => {
   padding: 24px;
   border-radius: 12px;
   width: 90%;
-  max-width: 400px;
+  max-width: 440px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.5);
   border: 1px solid #444;
   text-align: center;
@@ -168,6 +207,13 @@ button {
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.parsed-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #40c4ff;
+  text-align: left;
 }
 
 .error-box {
