@@ -192,8 +192,8 @@ PlayCover 的优点在于它运行游戏几乎没有性能损失，但缺点是�
 
 配置好之后点击保存的指令或者从运行指令界面选定可执行文件就可以直接运行了，如果一切顺利的话就能在 Mac 上玩到 Windows 游戏了. 
 
-这里引流一下本人写的一个应用 [MacGal](https://github.com/jayi0908/MacGal)，目前更新到 v0.1.0 版本，支持配置好 CrossOver 容器的情况下导入游戏的可执行文件并直接运行，且支持游戏时长的统计，<s>目前仍在绝赞更新中.</s>
+这里引流一下本人写的一个应用 [AsumiGal](https://github.com/jayi0908/AsumiGal)，模仿一些常见的视觉小说管理器做了 macOS 的版本，通过沿用 CrossOver bottle 的配置直接借助启动器运行游戏，同时也支持原生 macOS `.app` 和 Parallels Desktop 环境唤起应用，<s>目前仍在绝赞更新中.</s>
 
 ## Parallels Desktop 虚拟机
 
-Parallels Desktop 是一款在 Mac 上运行 Windows 虚拟机的软件，安装好 Parallels Desktop 后就可以在 Mac 上创建一个 Windows 虚拟机，在虚拟机里安装 Windows 系统，然后就可以在这个 Windows 虚拟机里安装和运行各种 Windows 游戏了. 不过我个人没有购买这款产品，也没有使用过，所以不太清楚它的性能表现和兼容性如何，感兴趣的话可以自己去了解一下.
+Parallels Desktop (PD) 是一款在 Mac 上运行 Windows 虚拟机的软件，安装好 Parallels Desktop 后就可以在 Mac 上创建一个 Windows 虚拟机，在虚拟机里安装 Windows 系统，然后就可以在这个 Windows 虚拟机里安装和运行各种 Windows 游戏了. 同样虚拟机文件 `.pvm` 是可以直接放在外接硬盘中的，因此也很不错，同时部分无法通过 CrossOver 运行的应用，借助 PD 一般都可以正常运行，是托底的手段. 

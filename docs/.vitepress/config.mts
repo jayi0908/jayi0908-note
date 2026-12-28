@@ -125,29 +125,8 @@ export default defineConfig({
               link: '/misc/rythms/',
               collapsed: true,
               items: [
-                {
-                  text: '已有歌单',
-                  link: '/misc/rythms/songs-list',
-                  collapsed: true,
-                  items: [
-                    { text: 'ふたつの影', link: '/misc/rythms/songs/futatsu-no-kage' },
-                    { text: '明け星', link: '/misc/rythms/songs/akeboshi' },
-                    { text: '幻灯花火', link: '/misc/rythms/songs/gentou-hanabi' },
-                    { text: 'アルカテイル', link: '/misc/rythms/songs/alka-tale' },
-                    { text: '星座になれたら', link: '/misc/rythms/songs/sezani-naretara' },
-                    { text: 'ギターと孤独と蒼い惑星', link: '/misc/rythms/songs/gita-to-kodoku-to-aoihoshi' },
-                    { text: '忘れてやらない', link: '/misc/rythms/songs/wasurete-yaranai' },
-                    // { text: '空白とカタルシス', link: '/misc/rythms/songs/kuhaku-to-katarushisu' }
-                  ]
-                },
-                { text: '自行获取', 
-                  link: '/misc/rythms/self-get',
-                  collapsed: true,
-                  items: [
-                    { text: '网易云音乐', link: '/misc/rythms/get/music123' },
-                    { text: '哔哩哔哩', link: '/misc/rythms/get/bili' }
-                  ]
-                }
+                { text: '网易云音乐', link: '/misc/rythms/get/music123' },
+                { text: '哔哩哔哩', link: '/misc/rythms/get/bili' }
               ]
             },
             {
@@ -155,9 +134,9 @@ export default defineConfig({
               link: '/misc/mac/',
               collapsed: true,
               items: [
-                { text: '获取Mac软件', link: '/misc/mac/software/' },
+                { text: '获取 Mac 软件', link: '/misc/mac/software/' },
                 { text: '节约存储空间', link: '/misc/mac/storage/' },
-                { text: '在Mac上玩游戏', link: '/misc/mac/game/' }
+                { text: '在 Mac 上玩游戏', link: '/misc/mac/game/' }
               ]
             }
           ]

@@ -27,10 +27,13 @@ const fetchBiliData = async () => {
 
   try {
     // 1. 调用专属代理的 info 接口获取基本信息（标题、封面、作者等）
-    const apiUrl = `${WORKER_URL}/?bvid=${bvid}&action=info`
+    const apiUrl = `${WORKER_URL}/?bvid=${encodeURIComponent(bvid)}&action=info`
     
     const res = await fetch(apiUrl)
-    if (!res.ok) throw new Error(`接口网络错误: ${res.status}`)
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => null)
+      throw new Error(errBody?.error || `接口网络错误: ${res.status}`)
+    }
     
     const info = await res.json()
     console.log('[BiliImporter] 代理返回数据:', info)
