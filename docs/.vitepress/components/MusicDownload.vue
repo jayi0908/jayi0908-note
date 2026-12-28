@@ -11,8 +11,7 @@ const props = defineProps({
   from: { type: String, default: 'netease' } // 数据来源，决定 UI 渲染和下载逻辑
 })
 
-const WORKER_URL = 'https://bili-audio-proxy.jayi0908.cn' 
-const CORS_PROXY_URL = 'https://music123-proxy.jayi0908.cn'
+const WORKER_URL = 'https://bili-audio-proxy.jayi0908.cn'
 
 const isAudioResponse = (res) => {
   const ct = (res.headers.get('content-type') || '').toLowerCase()
@@ -51,9 +50,6 @@ const resolveNeteaseCandidates = async (id, explicitUrl) => {
 
   if (explicitUrl) {
     candidates.push(explicitUrl)
-    if (!explicitUrl.includes(WORKER_URL) && !explicitUrl.includes(CORS_PROXY_URL)) {
-      candidates.push(`${CORS_PROXY_URL}/?url=${encodeURIComponent(explicitUrl)}`)
-    }
     return candidates
   }
 
@@ -70,9 +66,6 @@ const resolveNeteaseCandidates = async (id, explicitUrl) => {
 
   // 2. 兜底：Meting 直链跳转（响应自带 Access-Control-Allow-Origin: *）
   candidates.push(`https://api.injahow.cn/meting/?server=netease&type=url&id=${encodeURIComponent(id)}`)
-
-  // 3. 最终兜底：经代理转发 outer/url
-  candidates.push(`${CORS_PROXY_URL}/?url=${encodeURIComponent(musicUrl.value)}`)
 
   return candidates
 }
@@ -129,14 +122,14 @@ const downloadSong = async () => {
 
     } else {
       // --- 网易云：标准的 MP3，进行封面缝合操作 ---
-      const coverToUse = customCoverUrl.value || props.cover
-      let proxyCoverUrl = coverToUse
-      if (!coverToUse.includes(WORKER_URL) && !coverToUse.includes(CORS_PROXY_URL)) {
-         proxyCoverUrl = `${CORS_PROXY_URL}/?url=${encodeURIComponent(coverToUse)}`
+      const coverToUse = (customCoverUrl.value || props.cover).trim()
+      let coverRes
+      try {
+        coverRes = await fetch(coverToUse)
+      } catch {
+        throw new Error('无法获取封面图片（如为自定义外链，请确认目标站点允许跨域访问）')
       }
-      
-      const coverRes = await fetch(proxyCoverUrl)
-      if (!coverRes.ok) throw new Error('无法获取封面图片')
+      if (!coverRes.ok) throw new Error(`无法获取封面图片 (${coverRes.status})`)
       const coverBuffer = await coverRes.arrayBuffer()
 
       const writer = new ID3Writer(audioBuffer)
