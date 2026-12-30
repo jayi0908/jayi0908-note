@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import mathjax3 from 'markdown-it-mathjax3'
+import { mathjax3Safe } from './mathjax'
 import container from 'markdown-it-container'
 import markdownItAttrs from 'markdown-it-attrs'
 import Icons from 'unplugin-icons/vite'
@@ -72,7 +72,7 @@ export default defineConfig({
   markdown: {
     config: (md) => {
       // 启用基础插件
-      md.use(mathjax3)
+      md.use(mathjax3Safe)
       md.use(markdownItAttrs)
 
       // 注册 Tabs 容器 (渲染为自定义 Vue 组件 <Tabs>)
@@ -95,21 +95,62 @@ export default defineConfig({
         }
       })
 
-      // 定义通用的 Admonition 函数 (渲染为 <Admonition> 组件)
+      // 记录每个页面的已用锚点 ID，避免重复
+      const usedIdsByEnv = new WeakMap<object, Set<string>>()
+      const fallbackUsedIds = new Set<string>()
+
+      const slugifyAdmonitionId = (raw: string, fallback: string): string => {
+        const cleaned = raw
+          .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+          .replace(/[$`{}^_]/g, '')
+          .replace(/[^\p{L}\p{N}\s.-]/gu, ' ')
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '')
+        return cleaned || fallback
+      }
+
+      const allocateId = (env: any, preferred: string, fallback: string): string => {
+        const used = env && typeof env === 'object'
+          ? (usedIdsByEnv.get(env) ?? (() => {
+              const s = new Set<string>()
+              usedIdsByEnv.set(env, s)
+              return s
+            })())
+          : fallbackUsedIds
+        const base = preferred || fallback
+        let candidate = base
+        let seq = 2
+        while (used.has(candidate)) {
+          candidate = `${base}-${seq++}`
+        }
+        used.add(candidate)
+        return candidate
+      }
+
+      // 定义通用的 Admonition 函数
       const createAdmonitionContainer = (type: string, defaultTitle: string) => {
         const className = type.toLowerCase()
         md.use(container, type, {
           validate(params: string) {
             return params.trim().match(new RegExp(`^${type}`, 'i'))
           },
-          render(tokens: any[], idx: number) {
+          render(tokens: any[], idx: number, _options: any, env: any) {
             const token = tokens[idx]
             if (token.nesting === 1) {
               const m = token.info.trim().match(new RegExp(`^${type}\\s+(.*)$`, 'i'))
               const rawTitle = m && m[1] ? m[1] : defaultTitle
               const isCollapsible = /collapse|可折叠/i.test(rawTitle)
+
+              // 1. 解析可选自定义锚点 {#custom-id}
+              //    markdown-it-attrs 会在 core 阶段把 token.info 末尾的 {#id} 剥离到 token.attrs，因此先读 token.attrGet('id')
+              const attrId = typeof token.attrGet === 'function' ? (token.attrGet('id') || '').trim() : ''
+              const idMatch = rawTitle.match(/(?<!\\)\{#([A-Za-z0-9_\u4e00-\u9fa5.:-]+)\}/)
+              const customId = attrId || (idMatch ? idMatch[1].trim() : '')
               
-              // 1. 前向扫描并打标记
+              // 2. 前向扫描并打标记
               if (isCollapsible) {
                 let i = idx + 1
                 let nesting = 1
@@ -124,17 +165,27 @@ export default defineConfig({
                 }
               }
 
-              // 2. 标题渲染：处理数学公式
-              let cleanTitle = rawTitle.replace(/collapse|可折叠/gi, '').trim() || defaultTitle
+              // 3. 标题渲染：去掉折叠关键字与 {#id}，再处理数学公式
+              let cleanTitle = rawTitle
+                .replace(/(?<!\\)\{#([A-Za-z0-9_\u4e00-\u9fa5.:-]+)\}/g, '')
+                .replace(/collapse|可折叠/gi, '')
+                .trim() || defaultTitle
+
+              const rawSlug = customId || slugifyAdmonitionId(cleanTitle, className)
+              const blockId = allocateId(env, rawSlug, className)
+              const escapedId = md.utils.escapeHtml(blockId)
+              const escapedLabel = md.utils.escapeHtml(cleanTitle)
+              const anchorHtml = `<a class="admonition-anchor" href="#${escapedId}" aria-label="Permalink to &quot;${escapedLabel}&quot;">#</a>`
+
               // 使用 renderInline 解析 LaTeX
               let renderedTitle = md.renderInline(cleanTitle)
               // 移除可能的渲染残留字符（比如某些情况下出现的辅助 span）
-              renderedTitle = renderedTitle.replace(/\s*$/, '');
+              renderedTitle = renderedTitle.replace(/\s*$/, '')
 
               if (isCollapsible) {
-                return `<details class="custom-block ${className}"><summary class="custom-block-title"><span>${renderedTitle}</span></summary><div class="custom-block-body">\n`
+                return `<details id="${escapedId}" class="custom-block ${className}"><summary class="custom-block-title"><span>${renderedTitle}</span>${anchorHtml}</summary><div class="custom-block-body">\n`
               } else {
-                return `<div class="custom-block ${className}"><p class="custom-block-title"><span>${renderedTitle}</span></p><div class="custom-block-body">\n`
+                return `<div id="${escapedId}" class="custom-block ${className}"><p class="custom-block-title"><span>${renderedTitle}</span>${anchorHtml}</p><div class="custom-block-body">\n`
               }
             } 
             
@@ -154,6 +205,14 @@ export default defineConfig({
     }
   },
   
+  vue: {
+    template: {
+      compilerOptions: {
+        isCustomElement: (tag) => tag.startsWith('mjx-'),
+      },
+    },
+  },
+
   vite: {
     plugins: [
       Components({

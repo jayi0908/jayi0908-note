@@ -19,7 +19,7 @@ collapsed: false
 
 经典密码学实际上基本等同于加密(encryption)，也就是将明文(plaintext)转换为密文(ciphertext)的过程，密文通过解密(decryption)还原为明文才能被阅读，这需要借助一个秘密代码用于转换明文和密文，也就是所谓的密钥(key). 现代密码学将这一过程标准化为“私钥加密”(private-key encryption)：两方需要沟通信息 $m$，但是存在窃听者(eavesdropper)，可以监听双方的通信，为了避免明文泄露，双方事先共享一个密钥 $k$，发送方使用 $k$ 将 $m$ 加密成密文 $c$，接收方使用 $k$ 将 $c$ 解密成 $m$. 这一加密方案(encryption scheme)的特点是使用同一个密钥进行加密和解密，因此又称为对称加密(symmetric encryption). 为了后续的形式化，我们用如下的元组来定义一个私钥加密方案：
 
-::: thm Definition: Private-Key Encryption Scheme
+::: thm Definition: (Private-Key) Encryption Scheme {#raw-enc-def}
 形式化地，我们用元组 $(\text{Gen}, \text{Enc}, \text{Dec})$ 来表示一个消息空间为 $\mathcal{M}$ 的私钥加密方案（密钥生成算法 $\text{Gen}$、加密算法 $\text{Enc}$ 和解密算法 $\text{Dec}$）. 消息空间 $\mathcal{M}$ 定义了“合法”消息（即方案所支持的消息）的集合，而其余的算法具有以下功能：
 
 - $\text{Gen}$：输出一个按某种分布选择的密钥 $k$ 的概率算法，我们设所有密钥的集合为 $\mathcal{K}$. 一般来说，$\text{Gen}$ 几乎总是随机地从 $\mathcal{K}$ 中选择一个密钥 $k$，因此我们可以记为 $k \leftarrow \text{Gen}$.
@@ -35,7 +35,7 @@ collapsed: false
 
 现代密码学除了对称加密以外，还有**公钥加密(public-key encryption)**、**数字签名(digital signature)**、**零知识证明(zero-knowledge proof)** 等重要的分支，相比于经典密码学，现代密码学已经发展成为一个严谨的科学领域. 不过要介绍现代密码学，我们需要从现代密码学的三大原则说起：
 
-::: thm Definitions: Three Principles of Modern Cryptography
+::: thm Definitions: Three Principles of Modern Cryptography {#sec-def}
 
 现代密码学的三大原则是：
 

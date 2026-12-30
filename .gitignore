@@ -12,3 +12,5 @@ docs/.vitepress/cache
 .env*.local
 
 scripts
+
+.local

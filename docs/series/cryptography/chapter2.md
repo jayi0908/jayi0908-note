@@ -47,7 +47,7 @@ $$ \begin{aligned} \Pr[C=c] &= \sum_{m \in \mathcal{M}} \Pr[C=c|M=m] \cdot \Pr[M
 
 ## Perfect (adversarial) Indistinguishability
 
-完善保密的定义虽然很清晰，但在分析复杂的交互式协议时却显得难以操作，因为它要求对于所有可能的消息分布都满足条件. 因此，我们引入了一个更实用的概念：**完善（对抗）不可区分性(perfect (adversarial) indistinguishability)**，以及与它密切相关的实验：**对抗不可区分性实验(adversarial indistinguishability experiment)**.
+完善保密的定义虽然很清晰，但在分析复杂的交互式协议时却显得难以操作，因为它要求对于所有可能的消息分布都满足条件. 因此，我们引入了一个更实用的概念：**完美（对抗）不可区分性(perfect (adversarial) indistinguishability)**，以及与它密切相关的实验：**对抗不可区分性实验(adversarial indistinguishability experiment)**.
 
 ::: thm Definition: Adversarial Indistinguishability Experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav}$
 
@@ -62,14 +62,16 @@ $$ \begin{aligned} \Pr[C=c] &= \sum_{m \in \mathcal{M}} \Pr[C=c|M=m] \cdot \Pr[M
 
 ::: thm Definition 2.6: Perfect (Adversarial) Indistinguishability
 
-对于一个消息空间为 $\mathcal{M}$ 的加密方案 $\Pi$，若对所有攻击者 $\mathcal{A}$，$\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav} = 1] = \dfrac{1}{2}$，则称该加密方案是完善（对抗）不可区分的，即攻击者在实验中成功区分两个明文的概率不超过随机猜测的水平. 这里假设攻击者 $\mathcal{A}$ 可以拥有任意的计算能力.
+对于一个消息空间为 $\mathcal{M}$ 的加密方案 $\Pi$，若对所有攻击者 $\mathcal{A}$，$\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav} = 1] = \dfrac{1}{2}$，则称该加密方案是完美（对抗）不可区分的，即攻击者在实验中成功区分两个明文的概率不超过随机猜测的水平. 这里假设攻击者 $\mathcal{A}$ 可以拥有任意的计算能力.
 
 :::
 
-完善不可区分性的定义表明，在对抗不可区分性实验中，攻击者无法以任何方式利用密文来区分两个不同的明文，这与完善保密的定义是等价的. 事实上，我们可以证明这一点：
+> 在某些教材中，上述实验可被视为一个游戏(game)，返回 1 表明攻击者赢得了该游戏，笔者认为这个表述非常形象，后面也会不时的使用该表述，二者是等价的.
+
+完美不可区分性的定义表明，在对抗不可区分性实验中，攻击者无法以任何方式利用密文来区分两个不同的明文，这与完善保密的定义是等价的. 事实上，我们可以证明这一点：
 
 ::: thm Theorem: Equivalence of Perfect Secrecy and Perfect Indistinguishability
-一个加密方案 $\Pi$ 是完善保密的当且仅当它是完善不可区分的.
+一个加密方案 $\Pi$ 是完善保密的当且仅当它是完美不可区分的.
 :::
 
 ::: proof collapse 定理之证明
@@ -82,7 +84,7 @@ $$ \begin{aligned} \Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav} = 1] &= \Pr[b'
 &= \dfrac{1}{2} \cdot \Pr[b'=0|b=0] + \dfrac{1}{2}(1-\Pr[b'=0|b=1]). \end{aligned} $$
 因此方案是完善保密的 $\iff \Pr[b'=0|b=0] = \Pr[b'=0|b=1]$（类似的，这也等价于 $\Pr[b'=1|b=0] = \Pr[b'=1|b=1]$），而前者为攻击者观察到 $\text{Enc}_K(m_0)$ 时输出 $b'=0$ 的概率，后者为攻击者观察到 $\text{Enc}_K(m_1)$ 时输出 $b'=0$ 的概率. 
 
-基于此我们可以反证并构造反例：如果 $\Pi$ 不是完善保密的，那么存在 $m_0, m_1 \in \mathcal{M}$ 和 $c' \in \mathcal{C}$，使得 $\Pr[\text{Enc}_K(m_0) = c'] \neq \Pr[\text{Enc}_K(m_1) = c']$，设 $b_0$ 为使得 $\Pr[\text{Enc}_K(m_{b_0})]$ 更大的那个比特. 那么我们可以构造如下攻击者 $\mathcal{A}$：在准备阶段选择 $m_0$ 和 $m_1$，在挑战阶段接收密文 $c$ 后，如果 $c = c'$ 则输出 $b' = b_0$，否则输出随机比特. 这样当 $c=c'$ 时 $\mathcal{A}$ 有大于 $\dfrac{1}{2}$ 的概率成功，当 $c \neq c'$ 时 $\mathcal{A}$ 有 $\dfrac{1}{2}$ 的概率成功，因此 $\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav} = 1] > \dfrac{1}{2}$，与完善不可区分性的定义矛盾. 必要性得证.
+基于此我们可以反证并构造反例：如果 $\Pi$ 不是完善保密的，那么存在 $m_0, m_1 \in \mathcal{M}$ 和 $c' \in \mathcal{C}$，使得 $\Pr[\text{Enc}_K(m_0) = c'] \neq \Pr[\text{Enc}_K(m_1) = c']$，设 $b_0$ 为使得 $\Pr[\text{Enc}_K(m_{b_0})]$ 更大的那个比特. 那么我们可以构造如下攻击者 $\mathcal{A}$：在准备阶段选择 $m_0$ 和 $m_1$，在挑战阶段接收密文 $c$ 后，如果 $c = c'$ 则输出 $b' = b_0$，否则输出随机比特. 这样当 $c=c'$ 时 $\mathcal{A}$ 有大于 $\dfrac{1}{2}$ 的概率成功，当 $c \neq c'$ 时 $\mathcal{A}$ 有 $\dfrac{1}{2}$ 的概率成功，因此 $\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav} = 1] > \dfrac{1}{2}$，与完美不可区分性的定义矛盾. 必要性得证.
 
 :::
 

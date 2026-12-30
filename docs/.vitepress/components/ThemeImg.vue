@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-// 静态收集 docs/assets/images 下的所有图片，确保中文名、特殊字符和 build 打包路径都稳定可用
-const imageModules = import.meta.glob('../../assets/images/*.{png,jpg,jpeg,webp,svg}', {
+// 静态收集 docs/assets/images 及其子目录（trigo/、crypto/、misc/）下的所有图片，确保中文名、特殊字符和 build 打包路径都稳定可用
+const imageModules = import.meta.glob('../../assets/images/**/*.{png,jpg,jpeg,webp,svg}', {
   eager: true,
   import: 'default',
 }) as Record<string, string>
