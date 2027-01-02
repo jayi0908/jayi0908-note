@@ -41,6 +41,19 @@ jobs:
         with:
           path: docs/.vitepress/dist
 
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@3 pages project create jayi0908-note --production-branch=master || true
+          npx --yes wrangler@3 pages deploy docs/.vitepress/dist \
+            --project-name=jayi0908-note \
+            --branch=master \
+            --commit-hash="${{ github.sha }}" \
+            --commit-message="Deploy ${{ github.sha }}" \
+            --commit-dirty=true
+
   deploy:
     environment:
       name: github-pages
