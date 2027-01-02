@@ -334,7 +334,7 @@ AList/OpenList 可以将本地或者远程的存储的文件结构以非常美�
 下面以 AList 为例. 它不错的一点是它支持云端音视频的在线播放功能，通过网页端可以直接访问存储在本地或者远程的音视频文件进行在线播放了，因为 AList 的界面设计的还算不错，所以在网页端的播放体验还是很好的.
 
 <figure style="text-align: center;">
-<img src="../../../assets/images/misc/AList-1.png" alt="AList 界面截图">
+<img src="../../../assets/images/misc/AList-1.webp" alt="AList 界面截图">
 <!-- <figcaption> -->
 <small>AList 界面截图</small>
 <!-- </figcaption> -->
@@ -343,7 +343,7 @@ AList/OpenList 可以将本地或者远程的存储的文件结构以非常美�
 并且 AList 还支持将视频转移到本地的 IINA、VLC、PotPlayer 等 AList 推荐的播放器（即网页端视频播放下方的那些播放器）以及其他如 VidHub 等支持 WebDAV 协议的播放器上进行播放，使用过 Mac 播放器的话应该知道 Mac 的播放器视觉效果还是非常不错的，沉浸感很足.
 
 <figure style="text-align: center;">
-<img src="../../../assets/images/misc/AList-2.png" alt="AList 转本地播放器效果">
+<img src="../../../assets/images/misc/AList-2.webp" alt="AList 转本地播放器效果">
 <!-- <figcaption> -->
 <small>AList 转本地播放器效果</small>
 <!-- </figcaption> -->

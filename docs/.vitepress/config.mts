@@ -24,12 +24,29 @@ export default defineConfig({
   title: "jayi0908's Note",
   description: "Write something worth useless",
   base: '/',
+  router: {
+    prefetchLinks: false,
+  },
 
   head: [
     ['link', { rel: 'icon', href: '/icons/favicon.png' }],
-    ['link', { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css' }],
-    // ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }],
+    ['link', { rel: 'dns-prefetch', href: 'https://cdn.jsdelivr.net' }],
+    // 直接引用实际使用的 lxgwwenkaiscreen.css（避开 style.css 嵌套 @import 多拉一套 Screen R），并异步加载避免阻塞首屏
+    ['link', { rel: 'preload', as: 'style', href: 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css' }],
+    ['link', { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css', media: 'print', onload: "this.media='all'" }],
+    ['noscript', {}, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css">'],
   ],
+
+  // 过滤掉未使用的默认 Inter 字体预加载，省去无效请求 (~67 KB)
+  transformHead({ head }) {
+    for (let i = head.length - 1; i >= 0; i--) {
+      const [tag, attrs] = head[i]
+      if (tag === 'link' && attrs?.rel === 'preload' && /inter-roman-latin\.\w+\.woff2/.test(String(attrs.href || ''))) {
+        head.splice(i, 1)
+      }
+    }
+  },
 
   themeConfig: {
     logo: '/icons/material/notebook-outline.svg',

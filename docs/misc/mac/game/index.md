@@ -143,7 +143,7 @@ PlayCover 的优点在于它运行游戏几乎没有性能损失，但缺点是�
 尽管 CrossOver 存在各种各样的问题，但是它确实支持运行相当数量的 Windows 游戏. 首先 CrossOver 支持 Steam（还是 Windows 版的，Mac 用户可能都知道 Steam 是有 Mac 版本的，但是很多游戏都无法下载），只要你的 Mac 性能够好，理论上 3A 大作也是可以跑的（可能需要 Pro 版本的 Mac），我个人游戏玩得比较少，如果对这部分感兴趣可以搜索 B 站上相关的评测视频. 其次如果你的游戏对性能要求不高，那么 CrossOver 大概率也可以胜任运行该游戏. 除此以外，CrossOver 支持启动外接硬盘（甚至通过网络共享挂载的远程存储）上的游戏文件，并且 CrossOver 启动的应用也秉持了 Mac 的窗口特点，看起来就像是一个普通的 Mac 应用一样，还是非常不错的.
 
 <figure style="text-align: center;">
-<img src="../../../assets/images/misc/crossover_eg.png" alt="启动应用示例">
+<img src="../../../assets/images/misc/crossover_eg.webp" alt="启动应用示例">
 <!-- <figcaption> -->
 <small>CrossOver 启动应用示例（<s>亚澄小天使啊啊啊</s>）</small>
 <!-- </figcaption> -->
@@ -154,7 +154,7 @@ PlayCover 的优点在于它运行游戏几乎没有性能损失，但缺点是�
 然后就是瓶子的创建和配置. CrossOver 支持从其提供的应用列表中安装已有的程序（如 Steam，这样的话可以自动建立瓶子并安装好相应的依赖），也支持从本地的安装包（如 .exe、.msi 等）安装程序（需要手动创建瓶子并安装好相应的依赖），还支持直接创建一个空瓶子，然后在该瓶子中安装依赖（这适用于免安装的游戏或程序）.
 
 <figure style="text-align: center;">
-<img src="../../../assets/images/misc/crossover_download.png" alt="安装界面">
+<img src="../../../assets/images/misc/crossover_download.webp" alt="安装界面">
 <!-- <figcaption> -->
 <small>CrossOver 安装界面</small>
 <!-- </figcaption> -->
@@ -163,7 +163,7 @@ PlayCover 的优点在于它运行游戏几乎没有性能损失，但缺点是�
 有了瓶子之后我们就可以选择配置了. 
 
 <figure style="text-align: center;">
-<img src="../../../assets/images/misc/crossover_ui.png" alt="bottle配置界面">
+<img src="../../../assets/images/misc/crossover_ui.webp" alt="bottle配置界面">
 <!-- <figcaption> -->
 <small>bottle 配置界面</small>
 <!-- </figcaption> -->
@@ -172,7 +172,7 @@ PlayCover 的优点在于它运行游戏几乎没有性能损失，但缺点是�
 - 通过运行命令我们可以指定可执行文件的路径（通过浏览打开访达即可），环境变量的配置我不太懂，待补充. 选中可执行文件后将指令保存在面板可方便以后直接运行.
 
 <figure style="text-align: center;">
-<img src="../../../assets/images/misc/crossover_run.png" alt="运行命令界面">
+<img src="../../../assets/images/misc/crossover_run.webp" alt="运行命令界面">
 <!-- <figcaption> -->
 <small>运行命令界面</small>
 <!-- </figcaption> -->
@@ -184,7 +184,7 @@ PlayCover 的优点在于它运行游戏几乎没有性能损失，但缺点是�
 - Wine 配置 -> 驱动器界面可以添加驱动器并指向指定目录，好处是可以通过这种方式指定外接磁盘的指定目录作为一个驱动器，在运行命令并保存时按照驱动器的路径来指定可执行文件的位置，这样磁盘卸载之后再次载入磁盘位于外接磁盘上的程序也能正常运行. 这里以指定 D 盘为外接磁盘目录为例，在选择可执行文件在外接磁盘时按照图示选择即可.
 
 <figure style="text-align: center;">
-<img src="../../../assets/images/misc/crossover_volume.png" alt="驱动器配置界面">
+<img src="../../../assets/images/misc/crossover_volume.webp" alt="驱动器配置界面">
 <!-- <figcaption> -->
 <small>驱动器配置界面，如图按照 dosdevices -> d: -> 后续目录 的方式进行指令的保存</small>
 <!-- </figcaption> -->

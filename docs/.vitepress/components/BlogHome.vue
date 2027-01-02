@@ -393,9 +393,12 @@ onUnmounted(() => {
         <div class="aside-card profile-card vp-glass">
           <div class="avatar-wrap">
             <img
-              :src="withBase('/icons/favicon.png')"
+              :src="withBase('/icons/avatar.webp')"
               alt="jayi0908"
               class="profile-avatar"
+              width="75"
+              height="75"
+              decoding="async"
               data-no-zoom="true"
             />
           </div>
