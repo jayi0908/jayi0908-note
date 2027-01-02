@@ -5,6 +5,7 @@ import DefaultTheme from 'vitepress/theme'
 import ImageLightbox from '../components/ImageLightbox.vue'
 import AdmonitionHashHelper from '../components/AdmonitionHashHelper.vue'
 import ReadingProgress from '../components/ReadingProgress.vue'
+import HoverPrefetch from '../components/HoverPrefetch.vue'
 
 const { isDark } = useData()
 
@@ -35,6 +36,7 @@ provide('toggle-appearance', async () => {
       <ReadingProgress />
       <ImageLightbox />
       <AdmonitionHashHelper />
+      <HoverPrefetch />
     </template>
   </DefaultTheme.Layout>
 </template>

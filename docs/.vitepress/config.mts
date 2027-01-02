@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { mathjax3Safe } from './mathjax'
+import { katexPlugin } from './katex'
 import container from 'markdown-it-container'
 import markdownItAttrs from 'markdown-it-attrs'
 import Icons from 'unplugin-icons/vite'
@@ -88,8 +88,8 @@ export default defineConfig({
 
   markdown: {
     config: (md) => {
-      // 启用基础插件
-      md.use(mathjax3Safe)
+      // 启用基础插件（KaTeX 纯 HTML 输出，激活 Vue createStaticVNode 静态折叠）
+      md.use(katexPlugin)
       md.use(markdownItAttrs)
 
       // 注册 Tabs 容器 (渲染为自定义 Vue 组件 <Tabs>)
@@ -222,14 +222,6 @@ export default defineConfig({
     }
   },
   
-  vue: {
-    template: {
-      compilerOptions: {
-        isCustomElement: (tag) => tag.startsWith('mjx-'),
-      },
-    },
-  },
-
   vite: {
     plugins: [
       Components({

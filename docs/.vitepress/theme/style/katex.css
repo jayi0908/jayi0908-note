@@ -1,0 +1,63 @@
+/* .vitepress/theme/style/katex.css
+ * KaTeX 公式排版微调与超长公式横向滚动优化
+ */
+
+/* 隔离正文在 font.css 中设置的负 word-spacing 与加粗阴影，防止公式内文本粘连或发虚 */
+.katex {
+  font-size: 1.12em;
+  word-spacing: normal;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.katex strong,
+.katex b {
+  text-shadow: none;
+}
+
+/* 块级公式 ($$ $$)：允许超宽公式平滑横向滚动，默认隐藏滚动条 */
+.vp-doc .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  margin: 1em 0;
+  padding: 8px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.vp-doc .katex-display > .katex {
+  white-space: nowrap;
+}
+
+/* Admonition 内部超长行内公式兜底防撑破 */
+.vp-doc .custom-block-body .katex {
+  max-width: 100%;
+}
+
+.vp-doc .katex-display::-webkit-scrollbar {
+  height: 3px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.vp-doc .katex-display:hover::-webkit-scrollbar,
+.vp-doc .katex-display:active::-webkit-scrollbar {
+  opacity: 1;
+}
+
+.vp-doc .katex-display::-webkit-scrollbar-thumb {
+  background: var(--vp-c-divider);
+  border-radius: 3px;
+}
+
+.vp-doc .katex-display::-webkit-scrollbar-thumb:hover {
+  background: var(--vp-c-brand-1);
+}
+
+@media (max-width: 768px) {
+  .vp-doc .katex-display {
+    scrollbar-width: thin;
+  }
+}

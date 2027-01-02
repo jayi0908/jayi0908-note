@@ -43,6 +43,20 @@ html.dark .only-light {
   overflow: hidden;
 }
 
+/* 长文档视口按需渲染：屏幕外的定理/证明等容器推迟排版绘制，保留标题节点在流内确保右侧大纲精确 */
+.vp-doc .custom-block {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+.vp-doc .custom-block.is-hash-target {
+  content-visibility: visible;
+}
+
+.vp-doc :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 24px);
+}
+
 .vp-doc tr {
   transition: background-color 0.18s ease;
 }

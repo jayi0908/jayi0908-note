@@ -64,8 +64,19 @@ const jumpToHash = (rawHash: string, smooth = true) => {
 
   const opened = expandAncestors(target)
   const doScroll = () => {
+    const block = (target.closest('.custom-block') as HTMLElement | null) || target
+    if (block.classList.contains('custom-block')) {
+      block.classList.add('is-hash-target')
+    }
     target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
-    flashTarget(target)
+    // 当页面存在 content-visibility: auto 块时，滚动到位后下一帧校正一次偏移，确保锚点精确定位
+    requestAnimationFrame(() => {
+      const expectedTop = 88
+      if (!smooth && Math.abs(target.getBoundingClientRect().top - expectedTop) > 20) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' })
+      }
+      flashTarget(target)
+    })
   }
 
   if (opened) {
