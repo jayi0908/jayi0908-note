@@ -1,0 +1,50 @@
+/* .vitepress/theme/style/marker.css
+ * 记号笔荧光高亮组件（支持跨行断行、嵌套在 Admonition 内不丢失层级，支持多色变体）
+ * 用法：
+ *   **核心概念**{.marker}        或 <span class="marker">核心概念</span>
+ *   **警告重点**{.marker-amber}  （暖黄，可单独使用也可与 .marker 叠用）
+ *   **进阶概念**{.marker-purple} （堇紫）
+ *   **致命红线**{.marker-pink}   （珊瑚粉）
+ */
+
+.marker,
+.marker-amber,
+.marker-purple,
+.marker-pink {
+  padding: 0 3px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background-image: linear-gradient(var(--vp-marker-bg), var(--vp-marker-bg));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 38%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-size 220ms cubic-bezier(0, 0.8, 0.13, 1),
+    background-image 220ms ease;
+}
+
+.marker:hover,
+.marker-amber:hover,
+.marker-purple:hover,
+.marker-pink:hover {
+  background-image: linear-gradient(var(--vp-marker-bg-hover), var(--vp-marker-bg-hover));
+  background-size: 100% 100%;
+}
+
+/* 可选颜色变体：暖黄 / 堇紫 / 珊瑚粉 */
+.marker-amber {
+  --vp-marker-bg: rgba(245, 158, 11, 0.3);
+  --vp-marker-bg-hover: rgba(245, 158, 11, 0.42);
+}
+
+.marker-purple {
+  --vp-marker-bg: rgba(139, 92, 246, 0.28);
+  --vp-marker-bg-hover: rgba(139, 92, 246, 0.38);
+}
+
+.marker-pink {
+  --vp-marker-bg: rgba(236, 72, 153, 0.26);
+  --vp-marker-bg-hover: rgba(236, 72, 153, 0.36);
+}

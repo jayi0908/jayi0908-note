@@ -1,0 +1,95 @@
+/* .vitepress/theme/style/sidebarIcon.css
+ * 侧边栏缩进竖线 + 默认文件夹/文档图标（支持单条目自定义图标覆盖）
+ */
+
+/* 顶层分组子列表缩进线 */
+.group:has([role='button']) .VPSidebarItem.level-0 > .items,
+#VPSidebarNav .VPSidebarItem.level-0 > .items {
+  padding-left: 15px !important;
+  border-left: 1px solid var(--vp-c-divider);
+  border-radius: 2px;
+  transition: border-color 0.25s;
+}
+
+/* 统一侧边栏文字与图标对齐模型 */
+#VPSidebarNav .VPSidebarItem > .item .text {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* 1. 默认：未折叠目录 -> 打开的黄色文件夹 */
+#VPSidebarNav section.VPSidebarItem:not(.collapsed) > .item .text:not(:has(.sb-icon))::before {
+  content: '';
+  background-image: url('/svg/document-open.svg');
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 2. 默认：已折叠目录 -> 合上的黄色文件夹 */
+#VPSidebarNav section.VPSidebarItem.collapsed > .item .text:not(:has(.sb-icon))::before {
+  content: '';
+  background-image: url('/svg/document.svg');
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 3. 默认：具体文章条目 -> 蓝色文档图标 */
+#VPSidebarNav div.VPSidebarItem.is-link > .item .text:not(:has(.sb-icon))::before {
+  content: '';
+  background-image: url('/svg/file.svg');
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 4. 自定义条目图标（通过 sidebar.ts OVERRIDES 或文章 frontmatter icon 字段注入） */
+.sb-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.sb-icon-emoji {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.sb-icon-mask {
+  background-color: currentColor;
+  -webkit-mask-image: var(--sb-mask);
+  mask-image: var(--sb-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* 文章底部上一篇/下一篇里的自定义图标紧凑对齐 */
+.VPDocFooter .pager-link .sb-icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 5px;
+}

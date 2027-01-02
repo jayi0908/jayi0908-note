@@ -1,0 +1,49 @@
+/* .vitepress/theme/style/vp-code-group.css */
+
+/* 代码组：tab 间距 */
+.vp-code-group .tabs {
+  position: relative;
+  padding-top: 22px;
+}
+
+/* 代码组：添加圆角与自适应阴影 */
+.vp-code-group {
+  color: var(--vp-c-black-soft);
+  border-radius: 10px;
+  box-shadow: var(--vp-code-shadow);
+}
+
+/* 代码组：添加 macOS 风格的三色小圆点 */
+.vp-code-group .tabs::before {
+  content: ' ';
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  height: 12px;
+  width: 12px;
+  background: #fc625d;
+  border-radius: 50%;
+  box-shadow: 20px 0 #fdbc40, 40px 0 #35cd4b;
+}
+
+/* 代码组内嵌代码块：去重阴影与小圆点 */
+.vp-code-group div[class*='language-'],
+.vp-code-group div[class*='language-'].vp-adaptive-theme {
+  border-radius: 0 0 10px 10px;
+  box-shadow: none;
+  padding-top: 0;
+}
+
+.vp-code-group div[class*='language-']::before,
+.vp-code-group div[class*='language-'].vp-adaptive-theme::before {
+  display: none;
+}
+
+.vp-code-group .line-numbers-mode .line-numbers-wrapper {
+  padding-top: 20px;
+}
+
+.vp-code-group .line-numbers-mode .line-numbers-wrapper::after {
+  top: 24px;
+  height: calc(100% - 45px);
+}

@@ -1,3 +1,7 @@
+/* .vitepress/theme/style/font.css
+ * 字体加载（JetBrains Mono + 霞鹜文楷屏幕阅读版）与正文排版微调
+ */
+
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono/web/woff2/JetBrainsMono-Bold-Italic.woff2') format('woff2'),
@@ -68,4 +72,27 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+
+:root {
+  --vp-font-family-base: 'JetBrains Mono', 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* 修改中英文混排时的等宽空格间距 */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc p,
+.vp-doc li,
+.vp-doc small,
+.custom-block-title {
+  word-spacing: -0.25em;
+}
+
+/* 霞鹜文楷在屏幕上的加粗增强 */
+strong,
+b {
+  font-weight: bold;
+  text-shadow: 0.35px 0 0.35px currentColor;
 }

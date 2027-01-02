@@ -57,13 +57,13 @@ const meta = computed(() => {
   background: var(--vp-c-default-soft);
   border-color: var(--vp-c-divider);
 }
-:global(.dark) .is-done {
+:global(.dark .status-badge.is-done) {
   color: #4ade80;
 }
-:global(.dark) .is-wip {
+:global(.dark .status-badge.is-wip) {
   color: #fbbf24;
 }
-:global(.dark) .is-draft {
+:global(.dark .status-badge.is-draft) {
   color: #a5b4fc;
 }
 </style>

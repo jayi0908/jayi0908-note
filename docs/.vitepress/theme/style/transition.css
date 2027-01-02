@@ -1,0 +1,28 @@
+/* .vitepress/theme/style/transition.css
+ * 参考 vuejs.org 的柔和全局明暗渐变过渡
+ * 基于 View Transitions API 整页快照交叉淡入淡出（SVG / 双色图片 / 代码块同步渐变无闪烁）
+ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+
+/* 不支持 startViewTransition 的环境自动回退为 @vue/theme 风格背景渐变 */
+body,
+.VPNav,
+.VPNavBar,
+.VPSidebar,
+.VPLocalNav,
+.VPFooter {
+  transition:
+    background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 切换按钮日月图标平滑旋转过渡 */
+.VPSwitchAppearance .check {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}

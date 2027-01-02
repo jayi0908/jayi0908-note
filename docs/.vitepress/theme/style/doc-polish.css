@@ -1,0 +1,62 @@
+/* .vitepress/theme/style/doc-polish.css
+ * 正文阅读微美化：双色图片显隐、引用块、表格圆角、自定义滚动条与放大光标
+ */
+
+/* 明暗模式专属元素控制 */
+html:not(.dark) .only-dark {
+  display: none !important;
+}
+
+html.dark .only-light {
+  display: none !important;
+}
+
+/* 导航栏标题 Logo 适配暗色模式 */
+.dark .VPNavBarTitle .logo,
+.dark .VPNavBarTitle.has-sidebar .logo {
+  filter: invert(1) brightness(2);
+}
+
+/* 文档内图片默认可点击放大预览 */
+.vp-doc img:not([data-no-zoom='true']) {
+  cursor: zoom-in;
+  border-radius: 6px;
+}
+
+/* 引用块微美化：圆角软底色 + 品牌色左边框 */
+.vp-doc blockquote {
+  margin: 16px 0;
+  padding: 10px 16px;
+  border-left: 3.5px solid var(--vp-c-brand-1);
+  border-radius: 0 8px 8px 0;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc blockquote > p {
+  font-size: 0.95em;
+}
+
+/* 表格圆角与悬停高亮 */
+.vp-doc table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vp-doc tr {
+  transition: background-color 0.18s ease;
+}
+
+.vp-doc tbody tr:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* 简单滑入动画 */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

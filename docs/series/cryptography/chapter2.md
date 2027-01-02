@@ -9,7 +9,7 @@ collapsed: false
 
 # Chapter 2: 完善保密加密
 
-结束了第一章关于密码学哲学基础和历史回顾的学习，我们正式进入现代密码学的第一个主题：**完善保密(perfect secrecy)**，它是密码学中一个非常重要的概念，描述了一个加密方案在理论上达到的最高安全水平.
+结束了第一章关于密码学哲学基础和历史回顾的学习，我们正式进入现代密码学的第一个主题：**完善保密(perfect secrecy)**{.marker}，它是密码学中一个非常重要的概念，描述了一个加密方案在理论上达到的最高安全水平.
 
 ## Perfect Secrecy
 
@@ -47,7 +47,7 @@ $$ \begin{aligned} \Pr[C=c] &= \sum_{m \in \mathcal{M}} \Pr[C=c|M=m] \cdot \Pr[M
 
 ## Perfect (adversarial) Indistinguishability
 
-完善保密的定义虽然很清晰，但在分析复杂的交互式协议时却显得难以操作，因为它要求对于所有可能的消息分布都满足条件. 因此，我们引入了一个更实用的概念：**完美（对抗）不可区分性(perfect (adversarial) indistinguishability)**，以及与它密切相关的实验：**对抗不可区分性实验(adversarial indistinguishability experiment)**.
+完善保密的定义虽然很清晰，但在分析复杂的交互式协议时却显得难以操作，因为它要求对于所有可能的消息分布都满足条件. 因此，我们引入了一个更实用的概念：**完美（对抗）不可区分性(perfect (adversarial) indistinguishability)**{.marker}，以及与它密切相关的实验：**对抗不可区分性实验(adversarial indistinguishability experiment)**{.marker}.
 
 ::: thm Definition: Adversarial Indistinguishability Experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav}$
 

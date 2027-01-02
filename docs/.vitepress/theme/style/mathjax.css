@@ -1,0 +1,54 @@
+/* .vitepress/theme/style/mathjax.css
+ * MathJax 块级与行内公式滚动交互优化
+ */
+
+/* 块级公式 ($$ $$)：始终允许横向滚动，默认隐藏滚动条 */
+.vp-doc mjx-container[display='true'] {
+  display: block !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  max-width: 100% !important;
+  padding: 10px 0 !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* 行内公式 ($ $)：在 Admonition 内部的长公式允许横向滚动 */
+.vp-doc .custom-block-body mjx-container:not([display='true']) {
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  vertical-align: middle;
+  display: inline;
+}
+
+.vp-doc mjx-container:not([display='true']) mjx-math {
+  white-space: nowrap;
+}
+
+.vp-doc mjx-container::-webkit-scrollbar {
+  height: 3px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.vp-doc mjx-container:hover::-webkit-scrollbar,
+.vp-doc mjx-container:active::-webkit-scrollbar {
+  opacity: 1;
+}
+
+.vp-doc mjx-container::-webkit-scrollbar-thumb {
+  background: var(--vp-c-divider);
+  border-radius: 3px;
+}
+
+.vp-doc mjx-container::-webkit-scrollbar-thumb:hover {
+  background: var(--vp-c-brand-1);
+}
+
+@media (max-width: 768px) {
+  .vp-doc mjx-container {
+    scrollbar-width: thin;
+  }
+}

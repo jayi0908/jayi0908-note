@@ -17,6 +17,11 @@ export interface NoteEntry {
   lines: number
   lastUpdated: number | null
   isIndex: boolean
+  isLeafArticle: boolean
+  pinned: boolean
+  excerpt: string
+  wordCount: number
+  readingMinutes: number
 }
 
 export interface UpdatesData {
@@ -28,6 +33,7 @@ export interface UpdatesData {
     draft: number
     planned: number
     todoCount: number
+    totalWords: number
   }
 }
 
@@ -36,6 +42,13 @@ const DOCS_DIR = path.resolve(__dirname, '..')
 const REPO_ROOT = path.resolve(DOCS_DIR, '..')
 
 const EXCLUDED_DIRS = new Set(['.vitepress', 'node_modules', 'assets', 'public', 'Hidden'])
+
+const DEFAULT_SECTION_TAGS: Record<string, string[]> = {
+  'series/trigonometry': ['平面几何', '三角法'],
+  'series/cryptography': ['密码学'],
+  'misc/mac': ['macOS', '工具指南'],
+  'misc/rythms': ['音乐', 'Vue3'],
+}
 
 function walkMarkdown(absDir: string, out: string[] = []): string[] {
   for (const entry of fs.readdirSync(absDir, { withFileTypes: true })) {
@@ -48,6 +61,23 @@ function walkMarkdown(absDir: string, out: string[] = []): string[] {
     }
   }
   return out
+}
+
+function hasSiblingOrChildMarkdown(absFilePath: string): boolean {
+  const dir = path.dirname(absFilePath)
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (EXCLUDED_DIRS.has(entry.name) || entry.name.startsWith('.')) continue
+    const p = path.join(dir, entry.name)
+    if (entry.isFile() && entry.name.endsWith('.md') && p !== absFilePath) {
+      return true
+    }
+    if (entry.isDirectory()) {
+      const sub: string[] = []
+      walkMarkdown(p, sub)
+      if (sub.length > 0) return true
+    }
+  }
+  return false
 }
 
 function parseFrontmatter(raw: string): Record<string, string> {
@@ -64,14 +94,45 @@ function parseFrontmatter(raw: string): Record<string, string> {
   return fm
 }
 
-function parseTags(rawTags?: string): string[] {
-  if (!rawTags) return []
-  const cleaned = rawTags.replace(/^\[|\]$/g, '').trim()
-  if (!cleaned) return []
-  return cleaned
-    .split(',')
-    .map((t) => t.trim().replace(/^['"]|['"]$/g, ''))
-    .filter(Boolean)
+function parseTags(rawTags: string | undefined, section: string): string[] {
+  const explicit = rawTags
+    ? rawTags
+        .replace(/^\[|\]$/g, '')
+        .trim()
+        .split(',')
+        .map((t) => t.trim().replace(/^['"]|['"]$/g, ''))
+        .filter(Boolean)
+    : []
+  if (explicit.length > 0) return explicit
+  return DEFAULT_SECTION_TAGS[section] || []
+}
+
+function stripToPlainText(markdownBody: string): string {
+  return markdownBody
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/\$\$[\s\S]*?\$\$/g, ' [公式] ')
+    .replace(/^:::.*$/gm, '')
+    .replace(/^#+\s+.*$/gm, '')
+    .replace(/<(ThemeImg|SeriesIndex|MusicPlayer|MusicDownload|SongImporter|BiliImporter|BiliPlayer|CryptoDiagram|\w+Diagram)\b[^>]*\/?>/g, '')
+    .replace(/<\/?[a-zA-Z][^>]*>/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\{[#.][^}]+\}/g, '')
+    .replace(/\$([^$\n]+)\$/g, '$1')
+    .replace(/\\([\\`*_{}[\]()#+\-.!~|])/g, '$1')
+    .replace(/\\[a-zA-Z]+/g, '')
+    .replace(/[*_~`>{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function countWords(plain: string): number {
+  const cjk = (plain.match(/[\u4e00-\u9fa5]/g) || []).length
+  const latin = (plain.replace(/[\u4e00-\u9fa5]/g, ' ').match(/[A-Za-z0-9]+/g) || []).length
+  return cjk + latin
 }
 
 function getGitTimestamp(absPath: string): number | null {
@@ -133,6 +194,8 @@ export default {
       const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n')
       const fm = parseFrontmatter(raw)
       const isIndex = path.basename(absPath) === 'index.md'
+      const isLeafArticle = !isIndex || !hasSiblingOrChildMarkdown(absPath)
+
       const h1Match = raw.match(/^#\s+(.+)$/m)
       const title =
         fm.title?.replace(/^['"]|['"]$/g, '') ||
@@ -153,6 +216,13 @@ export default {
       const orderVal = fm.order !== undefined && !Number.isNaN(Number(fm.order)) ? Number(fm.order) : 999
       const parts = relPath.split('/')
       const section = parts.slice(0, 2).join('/')
+      const pinned = fm.pin === 'true' || fm.sticky === 'true'
+
+      const plain = stripToPlainText(contentWithoutFm)
+      const customDesc = fm.description?.replace(/^['"]|['"]$/g, '').trim()
+      const excerpt = customDesc || (plain.length > 135 ? plain.slice(0, 135).trim() + '…' : plain)
+      const wordCount = countWords(plain)
+      const readingMinutes = Math.max(1, Math.round(wordCount / 320))
 
       return {
         title,
@@ -161,22 +231,28 @@ export default {
         section,
         order: orderVal,
         status,
-        tags: parseTags(fm.tags),
+        tags: parseTags(fm.tags, section),
         todoCount,
         lines: raw.trim() ? raw.split('\n').length : 0,
         lastUpdated: getGitTimestamp(absPath),
         isIndex,
+        isLeafArticle,
+        pinned,
+        excerpt,
+        wordCount,
+        readingMinutes,
       }
     })
 
-    const contentNotes = notes.filter((n) => !n.isIndex)
+    const articleNotes = notes.filter((n) => n.isLeafArticle)
     const stats = {
-      total: contentNotes.length,
-      done: contentNotes.filter((n) => n.status === 'done').length,
-      wip: contentNotes.filter((n) => n.status === 'wip').length,
-      draft: contentNotes.filter((n) => n.status === 'draft').length,
-      planned: contentNotes.filter((n) => n.status === 'planned').length,
-      todoCount: contentNotes.reduce((acc, n) => acc + n.todoCount, 0),
+      total: articleNotes.length,
+      done: articleNotes.filter((n) => n.status === 'done').length,
+      wip: articleNotes.filter((n) => n.status === 'wip').length,
+      draft: articleNotes.filter((n) => n.status === 'draft').length,
+      planned: articleNotes.filter((n) => n.status === 'planned').length,
+      todoCount: articleNotes.reduce((acc, n) => acc + n.todoCount, 0),
+      totalWords: notes.reduce((acc, n) => acc + n.wordCount, 0),
     }
 
     return { notes, stats }

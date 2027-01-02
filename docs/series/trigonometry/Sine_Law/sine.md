@@ -13,7 +13,7 @@ $$ \dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R. $$
 
 ---
 
-正弦定理的奠基性在于它定量地刻画了三角形的一个概念：<span style="color:red;">大边对大角</span>，也定量地刻画了三角形的<span style="color:red;">边和角的关系</span>，使得它可以作为一系列基本定理的证明工具. 
+正弦定理的奠基性在于它定量地刻画了三角形的一个概念：<span class="marker">大边对大角</span>，也定量地刻画了三角形的<span class="marker">边和角的关系</span>，使得它可以作为一系列基本定理的证明工具. 
 
 <Tabs>
   <div label="共边比例定理">

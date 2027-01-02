@@ -476,7 +476,7 @@ const viewBox = computed(() => `0 0 ${props.spec.width} ${props.spec.height}`)
   text-align: center;
 }
 
-:global(.dark) .crypto-diagram {
+:global(.dark .crypto-diagram) {
   --cd-halo: rgba(148, 163, 184, 0.1);
   --cd-halo-accent: rgba(129, 140, 248, 0.12);
   --cd-halo-warn: rgba(251, 191, 36, 0.09);

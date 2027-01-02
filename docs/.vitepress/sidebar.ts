@@ -13,6 +13,8 @@ interface MetaOverride {
   link?: string
   hidden?: boolean
   flattenSingleChild?: boolean
+  /** 自定义侧边栏图标：支持 '/svg/xxx.svg'、外链图片、Emoji（如 '🎵'）或 'mask:/icons/xxx.svg' */
+  icon?: string
 }
 
 /**
@@ -22,7 +24,7 @@ interface MetaOverride {
  */
 const OVERRIDES: Record<string, MetaOverride> = {
   // Series
-  'series/trigonometry': { text: '三角函数未竟之美', order: 1, collapsed: false },
+  'series/trigonometry': { text: '三角函数未竟之美', order: 1, collapsed: false, icon: '/svg/math.svg' },
   'series/trigonometry/Why_tri': { order: 1, flattenSingleChild: true },
   'series/trigonometry/Useful_Tools': { text: '实用工具拾遗', order: 2, collapsed: true },
   'series/trigonometry/Useful_Tools/sum2product.md': { text: '和差化积', order: 1 },
@@ -46,19 +48,20 @@ const OVERRIDES: Record<string, MetaOverride> = {
   'series/trigonometry/Others/others.md': { text: '杂项', order: 1 },
   'series/trigonometry/Hidden': { hidden: true },
 
-  'series/cryptography': { text: '现代密码学导论', order: 2, collapsed: false },
+  'series/cryptography': { text: '现代密码学导论', order: 2, collapsed: false, icon: 'mask:/svg/crypto.svg' },
   'series/cryptography/chapter1.md': { text: 'Chapter 1', order: 1 },
   'series/cryptography/chapter2.md': { text: 'Chapter 2', order: 2 },
   'series/cryptography/chapter3.md': { text: 'Chapter 3', order: 3 },
   'series/cryptography/chapter4.md': { text: 'Chapter 4', order: 4 },
   'series/cryptography/chapter5.md': { text: 'Chapter 5', order: 5 },
+  'series/cryptography/appendix.md': { text: 'Appendix A', order: 99 },
 
   // Misc
   'misc/rythms': { text: 'Music Player', order: 1, collapsed: true },
   'misc/rythms/get': { order: 1, flattenSingleChild: false },
-  'misc/rythms/get/music123.md': { text: '网易云音乐', order: 1 },
-  'misc/rythms/get/bili.md': { text: '哔哩哔哩', order: 2 },
-  'misc/mac': { text: 'Mac Helper', order: 2, collapsed: true },
+  'misc/rythms/get/music123.md': { text: '网易云音乐', order: 1, icon: '/svg/netease.svg' },
+  'misc/rythms/get/bili.md': { text: '哔哩哔哩', order: 2, icon: '/svg/bilibili.svg' },
+  'misc/mac': { text: 'Mac Helper', order: 2, collapsed: true, icon: '/svg/mac-finder.svg' },
   'misc/mac/software': { text: '获取 Mac 软件', order: 1 },
   'misc/mac/storage': { text: '节约存储空间', order: 2 },
   'misc/mac/game': { text: '在 Mac 上玩游戏', order: 3 },
@@ -69,6 +72,26 @@ interface ParsedMeta {
   order?: number
   sidebar?: boolean
   collapsed?: boolean
+  icon?: string
+}
+
+function escapeAttr(val: string): string {
+  return val.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+function withSidebarIcon(text: string, icon?: string): string {
+  const clean = icon?.trim()
+  if (!clean) return text
+  if (clean.includes('sb-icon')) return text
+  if (clean.startsWith('mask:')) {
+    const url = escapeAttr(clean.slice('mask:'.length).trim())
+    return `<span class="sb-icon sb-icon-mask" style="--sb-mask:url('${url}')" aria-hidden="true"></span><span>${text}</span>`
+  }
+  if (clean.startsWith('/') || /^https?:\/\//i.test(clean) || /\.(svg|png|jpe?g|webp|gif|ico)$/i.test(clean)) {
+    const url = escapeAttr(clean)
+    return `<img class="sb-icon" src="${url}" alt="" data-no-zoom="true" aria-hidden="true" /><span>${text}</span>`
+  }
+  return `<span class="sb-icon sb-icon-emoji" aria-hidden="true">${escapeAttr(clean)}</span><span>${text}</span>`
 }
 
 function parseMarkdownMeta(filePath: string): ParsedMeta {
@@ -88,6 +111,7 @@ function parseMarkdownMeta(filePath: string): ParsedMeta {
         if (key === 'order' && !Number.isNaN(Number(val))) meta.order = Number(val)
         if (key === 'sidebar') meta.sidebar = val !== 'false'
         if (key === 'collapsed') meta.collapsed = val === 'true'
+        if (key === 'icon' && val) meta.icon = val
       }
     }
   }
@@ -152,7 +176,9 @@ function collectItems(absDir: string, relDir: string, includeSelfIndexAsChild = 
       const indexMeta = hasIndex ? parseMarkdownMeta(indexFile) : {}
       if (hasIndex && indexMeta.sidebar === false) continue
 
-      const text = subOverride.text || indexMeta.title || prettifyName(name)
+      const rawText = subOverride.text || indexMeta.title || prettifyName(name)
+      const icon = subOverride.icon || indexMeta.icon
+      const text = withSidebarIcon(rawText, icon)
       const order = subOverride.order ?? indexMeta.order ?? 999
       const collapsed = subOverride.collapsed ?? indexMeta.collapsed ?? true
       const link = subOverride.link || (hasIndex ? toRoute(`${relPath}/index.md`) : undefined)
@@ -160,11 +186,12 @@ function collectItems(absDir: string, relDir: string, includeSelfIndexAsChild = 
       // 只有一个子文件且没有 index.md（如 Why_tri/about.md、Others/others.md）时直接平铺
       if (!hasIndex && childItems.length === 1 && (subOverride.flattenSingleChild ?? true)) {
         const single = childItems[0]
+        const singleText = subOverride.text ? withSidebarIcon(subOverride.text, subOverride.icon) : single.text
         sortable.push({
           order,
           name,
           item: {
-            text: subOverride.text || single.text,
+            text: singleText,
             link: single.link,
           },
         })
@@ -208,7 +235,8 @@ function collectItems(absDir: string, relDir: string, includeSelfIndexAsChild = 
         // 如果父级已把此文件设为主链且未开启 includeSelfIndexAsChild，则跳过
       }
 
-      const text = fileOverride.text || fileMeta.title || prettifyName(name)
+      const rawText = fileOverride.text || fileMeta.title || prettifyName(name)
+      const text = withSidebarIcon(rawText, fileOverride.icon || fileMeta.icon)
       const order = fileOverride.order ?? fileMeta.order ?? 999
 
       sortable.push({

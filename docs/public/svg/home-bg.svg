@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="pageAurora" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="42%" stop-color="#818CF8" stop-opacity="0.14"/>
+      <stop offset="75%" stop-color="#C084FC" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="orbTopLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 180) rotate(35) scale(560 420)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbMidRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1620 420) rotate(-20) scale(580 460)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbBottomLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(460 940) scale(640 380)">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveBack" x1="960" y1="680" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="waveFront" x1="960" y1="760" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.04"/>
+    </linearGradient>
+    <pattern id="fineGrid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#64748B" stroke-opacity="0.075" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- 全屏淡彩底韵 + 光晕 + 细网格 -->
+  <rect width="1920" height="1080" fill="url(#pageAurora)"/>
+  <rect width="1920" height="1080" fill="url(#orbTopLeft)"/>
+  <rect width="1920" height="1080" fill="url(#orbMidRight)"/>
+  <rect width="1920" height="1080" fill="url(#orbBottomLeft)"/>
+  <rect width="1920" height="1080" fill="url(#fineGrid)"/>
+
+  <!-- 左上几何圆规与内接三角形星轨 -->
+  <circle cx="260" cy="200" r="135" stroke="#0EA5E9" stroke-opacity="0.15" stroke-width="1.2" stroke-dasharray="6 7"/>
+  <circle cx="260" cy="200" r="82" stroke="#6366F1" stroke-opacity="0.13" stroke-width="1"/>
+  <polygon points="260,118 189,241 331,241" stroke="#0284C7" stroke-opacity="0.14" stroke-width="1.2" fill="none"/>
+
+  <!-- 右上星座连线 -->
+  <circle cx="1640" cy="220" r="150" stroke="#8B5CF6" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="6 7"/>
+  <circle cx="1545" cy="148" r="3.5" fill="#A78BFA" fill-opacity="0.45"/>
+  <circle cx="1640" cy="220" r="4.5" fill="#38BDF8" fill-opacity="0.45"/>
+  <circle cx="1730" cy="285" r="3.5" fill="#F472B6" fill-opacity="0.40"/>
+  <path d="M1545 148 L1640 220 L1730 285" stroke="#8B5CF6" stroke-opacity="0.16" stroke-width="1.1"/>
+
+  <!-- 中下部柔和流线层峦 -->
+  <path d="M0 740 C340 650 620 820 980 725 C1340 630 1610 770 1920 685 L1920 1080 L0 1080 Z" fill="url(#waveBack)"/>
+  <path d="M0 835 C410 755 720 905 1120 805 C1450 722 1690 830 1920 780 L1920 1080 L0 1080 Z" fill="url(#waveFront)"/>
+  <path d="M0 772 C370 692 670 845 1060 752 C1420 666 1670 785 1920 720" stroke="#38BDF8" stroke-opacity="0.20" stroke-width="1.5" fill="none"/>
+</svg>

@@ -1,0 +1,37 @@
+/* .vitepress/theme/style/var.css
+ * 主题色与全局视觉变量
+ */
+
+:root {
+  --vp-c-brand-1: #0284c7;
+  --vp-c-brand-2: #0369a1;
+  --vp-c-brand-3: #0ea5e9;
+  --vp-c-brand-soft: rgba(14, 165, 233, 0.14);
+
+  --vp-marker-bg: rgba(14, 165, 233, 0.28);
+  --vp-marker-bg-hover: rgba(14, 165, 233, 0.38);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(125deg, #0284c7 15%, #6366f1 60%, #ec4899 100%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(14, 165, 233, 0.28) 40%, rgba(99, 102, 241, 0.26) 60%);
+  --vp-home-hero-image-filter: blur(56px);
+
+  --vp-code-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.12), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  --vp-card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+  --vp-card-shadow-hover: 0 12px 28px -4px rgba(2, 132, 199, 0.15);
+}
+
+.dark {
+  --vp-c-brand-1: #38bdf8;
+  --vp-c-brand-2: #7dd3fc;
+  --vp-c-brand-3: #0284c7;
+  --vp-c-brand-soft: rgba(56, 189, 248, 0.16);
+
+  --vp-marker-bg: rgba(56, 189, 248, 0.26);
+  --vp-marker-bg-hover: rgba(56, 189, 248, 0.36);
+
+  --vp-home-hero-name-background: linear-gradient(125deg, #38bdf8 15%, #a5b4fc 60%, #f472b6 100%);
+  --vp-code-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.42);
+  --vp-card-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.35);
+  --vp-card-shadow-hover: 0 12px 32px -4px rgba(56, 189, 248, 0.18);
+}

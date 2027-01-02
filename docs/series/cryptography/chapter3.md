@@ -2,18 +2,18 @@
 title: "Chapter 3: Private-Key Encryption"
 status: done
 order: 3
-tags: [密码学, 计算安全, 语义安全]
+tags: [密码学, 计算安全, EAV 安全, CPA 安全]
 sidebar: true
 collapsed: false
 ---
 
 # Chapter 3: 私钥加密
 
-上一讲中提到，完善保密加密方案虽然在理论上是可行的，但是其要求的条件非常严苛，实际应用也存在诸多问题. 为了解决这些问题，我们可以对条件进行放宽，允许加密方案在某些情况下可能会泄露部分信息，但是这种泄露必须是可控的，这就是本讲要提到的也是现代密码学非常重要的概念：**计算安全(Computational Security)**.
+上一讲中提到，完善保密加密方案虽然在理论上是可行的，但是其要求的条件非常严苛，实际应用也存在诸多问题. 为了解决这些问题，我们可以对条件进行放宽，允许加密方案在某些情况下可能会泄露部分信息，但是这种泄露必须是可控的，这就是本讲要提到的也是现代密码学非常重要的概念：**计算安全(Computational Security)**{.marker}.
 
 ## 计算安全
 
-首先需要介绍<strong>信息论安全(Information-Theoretic Security)</strong>的概念：如果一个加密方案是信息论安全的，那么无论攻击者拥有多少计算资源，都无法从密文中获得关于明文的任何信息. 这在数学上的表述实际上就是完善保密的定义，其核心思想就是“一个加密方案的安全性仅依赖于概率论和信息论，而不依赖于攻击者的计算能力”.
+首先需要介绍**信息论安全(Information-Theoretic Security)**{.marker}的概念：如果一个加密方案是信息论安全的，那么无论攻击者拥有多少计算资源，都无法从密文中获得关于明文的任何信息. 这在数学上的表述实际上就是完善保密的定义，其核心思想就是“一个加密方案的安全性仅依赖于概率论和信息论，而不依赖于攻击者的计算能力”.
 
 在此基础上可以解释何为计算安全. 我们将刚刚提到的“可控泄漏”形式化，具体来说，我们对信息论安全的定义进行调整，引入两个放宽条件：
 
@@ -36,8 +36,8 @@ collapsed: false
 
 渐近方法则是通过引入一个安全参数 $n$ 来定义计算安全. 我们要求：
 
-- 诚实方(Honest Parties，即遵守协议的参与者)与攻击者都必须在多项式时间内运行，即存在多项式 $p(x)$ 使得运行时间不超过 $p(n)$，且攻击者算法可以是随机化的，这样的算法被称为是<strong>概率多项式(Probabilistic Polynomial-Time, PPT)</strong>的.
-- 攻击者获胜的概率必须是 $n$ 的可忽略(negligible)函数，记为 $\text{negl}(n)$，定义为对于任何多项式 $p(x)$，存在一个整数 $N$ 使得对于所有的 $n > N$，攻击者获胜的概率小于 $1/p(n)$.
+- 诚实方(Honest Parties，即遵守协议的参与者)与攻击者都必须在多项式时间内运行，即存在多项式 $p(x)$ 使得运行时间不超过 $p(n)$，且攻击者算法可以是随机化的，这样的算法被称为是**概率多项式(Probabilistic Polynomial-Time, PPT)**{.marker}的.
+- 攻击者获胜的概率必须是 $n$ 的**可忽略(negligible)**{.marker}函数，记为 $\text{negl}(n)$，定义为对于任何多项式 $p(x)$，存在一个整数 $N$ 使得对于所有的 $n > N$，攻击者获胜的概率小于 $1/p(n)$.
 
 ::: info collapse 这样要求的好处
 - 根据 [Church-Turing Thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis)，任何合理的计算模型都可以被图灵机模拟，因此将计算时间限制在多项式范围内可以让我们无需考虑攻击者使用的具体计算模型，并且如果我们的分析表明某个算法可以在多项式时间内运行，那么该算法的任何合理实现都将在多项式时间内运行.
@@ -90,7 +90,7 @@ collapsed: false
 
 ### EAV-Security
 
-我们之前提过，“安全”的要求是希望攻击者无法从密文中获得关于明文的部分信息，我们将其形式化为<strong>语义安全(Semantic Security)</strong>，这也是我们提出的第一个计算意义下的安全定义，但在此之前我们先介绍一个更为基础的定义：**不可区分性(Indistinguishability)**.
+我们之前提过，“安全”的要求是希望攻击者无法从密文中获得关于明文的部分信息，我们将其形式化为**语义安全(Semantic Security)**{.marker}，这也是我们提出的第一个计算意义下的安全定义，但在此之前我们先介绍一个更为基础的定义：**不可区分性(Indistinguishability)**{.marker}.
 
 在引入计算安全的定义之后，我们将上一讲中提出的[完美不可区分性](chapter2.md#perfect-adversarial-indistinguishability)的定义进行调整（对抗不可区分性实验的定义也相应调整），引入安全参数，PPT 敌手和可忽略的失败概率，得到如下的定义：
 
@@ -98,7 +98,7 @@ collapsed: false
 
 令 $\Pi = (\text{Gen}, \text{Enc}, \text{Dec})$ 是一个私钥加密方案，$\mathcal{A}$ 是一个 PPT 攻击者算法. 对抗不可区分性实验 $\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav}(n)$ 定义如下：
 
-1. 准备阶段：攻击者 $\mathcal{A}$ 选择两个长度相同但内容不同的明文 $m_0, m_1$，并将它们提交给实验者.
+1. 准备阶段：攻击者 $\mathcal{A}(1^n)$ 选择两个长度相同但内容不同的明文 $m_0, m_1$，并将它们提交给实验者.
 2. 挑战阶段：实验者随机选择一个比特 $b \in \{0, 1\}$，并使用密钥生成算法 $\text{Gen}(1^n)$ 生成一个密钥 $k$. 然后，实验者计算挑战密文 $c \leftarrow \text{Enc}_k(m_b)$ 并将其发给 $\mathcal{A}$.
 3. 猜测阶段：攻击者 $\mathcal{A}$ 接收到密文 $c$ 后，输出一个猜测 $b' \in \{0, 1\}$，试图猜测 $b$ 的值.
 4. 判定阶段：如果 $b' = b$，则称攻击者则成功区分了两个明文，实验返回 1，否则返回 0.
@@ -144,7 +144,7 @@ $$\Pr_{k \leftarrow \{0, 1\}^n, m \leftarrow \{0, 1\}^\ell}[\mathcal{A}(1^n, \te
 :::
 
 ::: proof collapse 定理之证明
-我们在这里介绍一种证明方法：<strong>归约证明(Proof of Reduction)</strong>. 归约证明的核心思想是通过构造另一个攻击者算法 $\mathcal{B}$，将攻击者 $\mathcal{A}$ 的成功攻击转化为 $\mathcal{B}$ 的成功攻击，而后者是不符合我们的假设的，从而得出结论. 详见[后续讨论](#归约证明).
+我们在这里介绍一种证明方法：**归约证明(Proof of Reduction)**{.marker}. 归约证明的核心思想是通过构造另一个攻击者算法 $\mathcal{B}$，将攻击者 $\mathcal{A}$ 的成功攻击转化为 $\mathcal{B}$ 的成功攻击，而后者是不符合我们的假设的，从而得出结论. 详见[后续讨论](#归约证明).
 
 在这里定义 $\mathcal{A}$ 的成功攻击为 $\mathcal{A}$ 能以显著优于 $\dfrac{1}{2}$ 的概率猜中明文的第 $i$ 位，如果我们能构造一个攻击者 $\mathcal{A}'$，使得 $\mathcal{A}'$ 的成功攻击意味着 $\Pi$ 的 EAV 安全性被破坏，且 $\mathcal{A}$ 的成功攻击能够转化为 $\mathcal{A}'$ 的成功攻击，那么我们就完成了证明.
 
@@ -241,7 +241,7 @@ $$\Pr_{m \leftarrow \text{Samp}(1^n)}[\mathcal{A}'(1^n, |m|, h(m)) = f(m)]$$
 
 ## 构造 EAV 安全的加密方案
 
-由于 EAV 安全对完善保密进行了放宽，让敌手的运行效率降低到了多项式时间，因此在构造时我们也可以适当放宽要求，由此引出 **伪随机(pseudo-randomness)** 的概念，以及 **伪随机生成器(Pseudorandom generators, PRGs)**.
+由于 EAV 安全对完善保密进行了放宽，让敌手的运行效率降低到了多项式时间，因此在构造时我们也可以适当放宽要求，由此引出 **伪随机(pseudo-randomness)**{.marker} 的概念，以及 **伪随机生成器(Pseudorandom generators, PRGs)**{.marker}.
 
 ### 伪随机数生成器
 
@@ -308,11 +308,11 @@ $$ \left|\Pr_{s \leftarrow \{0,1\}^n}[D(G(s)) = 1] - \Pr_{r \leftarrow \{0,1\}^{
 
 在实际应用中我们肯定希望加密方案能够加密多条消息，同时保持安全性，而之前讨论的加密方案以及对抗不可区分性实验都只考虑了单条消息收发，因此我们首先将其扩展到多消息上：
 
-::: thm Definition: Multiple-message eavesdropping experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{mult}(n)$
+::: thm Definition: Multiple-message Eavesdropping Experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{mult}(n)$
 
 令 $\Pi = (\text{Gen}, \text{Enc}, \text{Dec})$ 是一个私钥加密方案，$\mathcal{A}$ 是一个 PPT 攻击者算法. 多消息对抗不可区分性实验 $\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav}(n)$ 定义如下：
 
-1. 准备阶段：攻击者 $\mathcal{A}$ 选择两个长度相同但内容不同的明文数组 $\vec{M_0}=(m_{0,1},\ldots,m_{0,t}), \vec{M_1}=(m_{1,1},\ldots,m_{1,t})$，其中对任意的 $1 \leqslant i \leqslant t$，$|m_{0,i}|=|m_{1,i}|$，并将它们提交给实验者.
+1. 准备阶段：攻击者 $\mathcal{A}(1^n)$ 选择两个长度相同但内容不同的明文数组 $\vec{M_0}=(m_{0,1},\ldots,m_{0,t}), \vec{M_1}=(m_{1,1},\ldots,m_{1,t})$，其中对任意的 $1 \leqslant i \leqslant t$，$|m_{0,i}|=|m_{1,i}|$，并将它们提交给实验者.
 2. 挑战阶段：实验者随机选择一个比特 $b \in \{0, 1\}$，并使用密钥生成算法 $\text{Gen}(1^n)$ 生成一个密钥 $k$. 然后对任意的 $1 \leqslant i \leqslant t$，实验者计算 $c_i \leftarrow \text{Enc}_k(m_{b,i})$，随后将密文数组 $\vec{C}=(c_1,\ldots,c_t)$ 发给 $\mathcal{A}$.
 3. 猜测阶段：攻击者 $\mathcal{A}$ 接收到密文数组后，输出一个猜测 $b' \in \{0, 1\}$，试图猜测 $b$ 的值.
 4. 判定阶段：如果 $b' = b$，则称攻击者则成功区分了两个明文，实验返回 1，否则返回 0.
@@ -339,18 +339,18 @@ $$\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{eav}(n) = 1] \leqslant \dfrac{1}{2} 
 
 基于此我们可以定义 CPA 不可区分性实验与 CPA 安全：
 
-::: thm CPA Indistinguishability experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{cpa}(n)$
+::: thm CPA Indistinguishability Experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{cpa}(n)$
 
 令 $\Pi = (\text{Gen}, \text{Enc}, \text{Dec})$ 是一个私钥加密方案，$\mathcal{A}$ 是一个 PPT 攻击者算法. CPA 不可区分性实验 $\text{PrivK}_{\mathcal{A}, \Pi}^\text{cpa}(n)$ 定义如下：
 
-1. 准备阶段：实验者使用密钥生成算法 $\text{Gen}(1^n)$ 生成一个密钥 $k$，并填充参数到预言机 $\text{Enc}_k(\cdot)$，然后攻击者 $\mathcal{A}$ 可持续访问 $\text{Enc}_k(\cdot)$，并选择两个长度相同但内容不同的明文 $m_0, m_1$，将它们提交给实验者.
+1. 准备阶段：实验者使用密钥生成算法 $\text{Gen}(1^n)$ 生成一个密钥 $k$，并填充参数到预言机 $\text{Enc}_k(\cdot)$，然后攻击者 $\mathcal{A}(1^n)$ 可持续访问 $\text{Enc}_k(\cdot)$，并选择两个长度相同但内容不同的明文 $m_0, m_1$，将它们提交给实验者.
 2. 挑战阶段：实验者随机选择一个比特 $b \in \{0, 1\}$，然后计算挑战密文 $c \leftarrow \text{Enc}_k(m_b)$ 并将其发给 $\mathcal{A}$.
 3. 猜测阶段：攻击者 $\mathcal{A}$ 接收到密文 $c$ 后可持续访问 $\text{Enc}_k(\cdot)$，并输出一个猜测 $b' \in \{0, 1\}$，试图猜测 $b$ 的值.
 4. 判定阶段：如果 $b' = b$，则称攻击者则成功区分了两个明文，实验返回 1，否则返回 0.
 
 :::
 
-我们将 **CPA 下不可区分性(Indistinguishability under CPA)** 简记为 **IND-CPA**，并且将上述实验记为 **IND-CPA game**. 在后续的章节中也会反复出现这一缩写.
+我们将 **CPA 下不可区分性(Indistinguishability under CPA)**{.marker} 简记为 **IND-CPA**{.marker}，并且将上述实验记为 **IND-CPA game**{.marker}. 在后续的章节中也会反复出现这一缩写.
 
 ::: thm Definition 3.21: CPA-Secure
 
@@ -366,12 +366,12 @@ $$\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{cpa}(n) = 1] \leqslant \dfrac{1}{2} 
 
 考虑将 CPA 安全的加密方案扩展到多消息加密的情境，可以像之前一样维护一个加密预言机加上两个明文列表，但是也可以采用下面的更简单的方式：注意到实验者需要提前选定一个随机比特，然后根据该比特选择两个明文列表中的一个全部加密并返回，那么我们实际上可以维护一个提前选好边进行加密并返回的预言机 $\text{LR}_{k,b}(\cdot,\cdot)$，攻击者 $\mathcal{A}$ 选择输入 $m_0,m_1$ 进行查询，预言机返回 $c \leftarrow \text{Enc}_k(m_b)$；特别的，$\text{LR}_{k,b}(m,m)$ 和 $\text{Enc}_k(m)$ 的行为同分布，因此可以用 $\text{LR}_{k,b}(\cdot,\cdot)$ 替代 $\text{Enc}_k(\cdot)$. 需要注意的是这里的 $b$ 是预填充好的参数，在查询的过程中保持不变且对 $\mathcal{A}$ 未知，因此 $\mathcal{A}$ 只需要查询该预言机即可. 我们将其形式化为下面的实验：
 
-::: thm Definition: LR-Oracle experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{LR-cpa}(n)$
+::: thm Definition: LR-Oracle Experiment $\text{PrivK}_{\mathcal{A}, \Pi}^\text{LR-cpa}(n)$
 
 令 $\Pi = (\text{Gen}, \text{Enc}, \text{Dec})$ 是一个私钥加密方案，$\mathcal{A}$ 是一个 PPT 攻击者算法. LR 预言机实验 $\text{PrivK}_{\mathcal{A}, \Pi}^\text{LR-cpa}(n)$ 定义如下：
 
 1. 准备阶段：实验者随机选择一个比特 $b \in \{0, 1\}$ 并使用密钥生成算法 $\text{Gen}(1^n)$ 生成一个密钥 $k$，填充参数到预言机 $\text{LR}_{k,b}(\cdot,\cdot)$. 
-2. 挑战阶段：攻击者 $\mathcal{A}$ 可持续访问 $\text{LR}_{k,b}(\cdot,\cdot)$，每次交互 $\mathcal{A}$ 可选择两个长度相同但内容不同的明文 $m_0, m_1$ 作为输入进行查询，得到输出 $c \leftarrow \text{Enc}_k(m_b)$.
+2. 挑战阶段：攻击者 $\mathcal{A}(1^n)$ 可持续访问 $\text{LR}_{k,b}(\cdot,\cdot)$，每次交互 $\mathcal{A}$ 可选择两个长度相同但内容不同的明文 $m_0, m_1$ 作为输入进行查询，得到输出 $c \leftarrow \text{Enc}_k(m_b)$.
 3. 猜测阶段：攻击者输出一个猜测 $b' \in \{0, 1\}$，试图猜测 $b$ 的值.
 4. 判定阶段：如果 $b' = b$，则称攻击者则成功区分了两个明文，实验返回 1，否则返回 0.
 
@@ -397,7 +397,7 @@ $$\text{Enc}'_k(m) = \big(\text{Enc}_k(m_1), \ldots, \text{Enc}_k(m_\ell)\big).$
 
 ## 构造 CPA 安全的加密方案
 
-在构建能够抵御选择明文攻击的加密方案之前，我们首先介绍两个推广了伪随机生成器的重要概念：**伪随机函数(Pseudorandom Functions, PRFs)** 与 **伪随机置换(Pseudorandom Permutations, PRPs)**.
+在构建能够抵御选择明文攻击的加密方案之前，我们首先介绍两个推广了伪随机生成器的重要概念：**伪随机函数(Pseudorandom Functions, PRFs)**{.marker} 与 **伪随机置换(Pseudorandom Permutations, PRPs)**{.marker}.
 
 ### 伪随机函数与伪随机置换
 
@@ -429,8 +429,8 @@ PRF 与 PRG 之间有着非常紧密的双向联系：
 
 与 PRF 完全类似，如果任何 PPT 区分器 $D$ 都无法通过查询预言机区分 $F_k(\cdot)$（$k \leftarrow \{0,1\}^n$）与均匀随机置换 $f(\cdot) \leftarrow \text{Perm}_n$，我们就称 $F$ 是一个**伪随机置换(Pseudorandom Permutation, PRP)**. 事实上，当块长度足够大时，随机置换与随机函数在多项式次查询下本身就是计算不可区分的：
 
-::: thm Proposition 3.26: PRP implies PRF
-设 $F$ 是一个伪随机置换，若其块长度满足 $\ell_\text{in}(n) \geqslant n$，则 $F$ 同时也是一个伪随机函数.
+::: thm Proposition 3.26: PRP implies PRF {#prp-implies-prf}
+设 $F$ 是一个伪随机置换，若其块长度满足 $\ell_\text{in}(n) \geqslant n$，则 $F$ 同时也是一个伪随机函数（证明见附录 [Proposition A.16](appendix.md#prp-implies-prf)）.
 :::
 
 如果在协议中诚实方还需要用到逆置换 $F_k^{-1}$（例如用分组密码解密时），攻击者就有可能间接接触到逆向求值行为，此时我们需要要求即便区分器同时拥有正向与逆向两个预言机，依然无法区分 $F_k$ 与真随机置换 $f$. 这样的伪随机置换被定义为强伪随机置换：
@@ -445,7 +445,7 @@ $$\left| \Pr_{k \leftarrow \{0,1\}^n}\left[D^{F_k(\cdot),\, F_k^{-1}(\cdot)}(1^n
 
 现在我们利用 PRF 来构造定长消息的 CPA 安全加密方案. 需要注意的是，直接令 $\text{Enc}_k(m) = F_k(m)$（哪怕 $F$ 是强伪随机置换）是行不通的，因为它是确定性算法，对同一明文加密两次会产生相同密文，不可能达到 CPA 安全.
 
-正确的思路是**随机化加密**：每次加密时先均匀随机抽取一个新的随机数 $r \leftarrow \{0,1\}^n$，将 $F_k(r)$ 作为“一次性伪随机掩码”与明文 $m$ 异或，并把 $r$ 一并放入密文中发送给接收方以便解密：
+正确的思路是**随机化加密**{.marker}：每次加密时先均匀随机抽取一个新的随机数 $r \leftarrow \{0,1\}^n$，将 $F_k(r)$ 作为“一次性伪随机掩码”与明文 $m$ 异或，并把 $r$ 一并放入密文中发送给接收方以便解密：
 
 <PrfEncDiagram />
 
@@ -489,7 +489,7 @@ $$\left| \Pr_{k \leftarrow \{0,1\}^n}\left[D^{F_k(\cdot),\, F_k^{-1}(\cdot)}(1^n
 
 记挑战密文 $\langle r^*, f(r^*) \oplus m_b \rangle$ 中使用的随机数为 $r^*$，记事件 $\mathsf{repeat}$ 为“在回答 $\mathcal{A}$ 的至多 $q(n)$ 次加密预言机查询时，至少有一次也恰好抽到了 $r^*$”.
 - **若 $\mathsf{repeat}$ 未发生**：由于真随机函数 $f$ 在不同输入点上的取值相互独立且均匀分布，$\mathcal{A}$ 从所有预言机查询中无法获得关于 $f(r^*)$ 的任何信息，$f(r^*) \oplus m_b$ 就等同于真正的一次性密码本加密，故 $\Pr[\text{PrivK}_{\mathcal{A}, \widetilde{\Pi}}^\text{cpa}(n) = 1 \mid \overline{\mathsf{repeat}}] = \dfrac{1}{2}$.
-- **$\mathsf{repeat}$ 发生的概率**：每次预言机查询的随机数独立均匀取自 $\{0,1\}^n$，由联合界(Union Bound)可知至多 $q(n)$ 个随机数与 $r^*$ 撞车的概率满足 $\Pr[\mathsf{repeat}] \leqslant \dfrac{q(n)}{2^n}$.
+- **$\mathsf{repeat}$ 发生的概率**：每次预言机查询的随机数独立均匀取自 $\{0,1\}^n$，由[联合界(Union Bound)](appendix.md#union-bound)可知至多 $q(n)$ 个随机数与 $r^*$ 撞车的概率满足 $\Pr[\mathsf{repeat}] \leqslant \dfrac{q(n)}{2^n}$.
 
 结合全概率公式：
 $$\begin{aligned}
@@ -556,7 +556,7 @@ $$\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{cpa}(n) = 1] \leqslant \dfrac{1}{2} 
 
 #### 电码本模式 (ECB Mode)
 
-<strong>电码本模式(Electronic Code Book, ECB)</strong>是最朴素的模式：直接对每个明文分组独立调用分组密码，即
+**电码本模式(Electronic Code Book, ECB)**{.marker}是最朴素的模式：直接对每个明文分组独立调用分组密码，即
 $$c := \big(F_k(m_1),\, F_k(m_2),\, \ldots,\, F_k(m_\ell)\big),$$
 解密时对每个分组分别作用 $F_k^{-1}$ 即可.
 
@@ -568,7 +568,7 @@ ECB 模式是确定性的，因此不可能满足 CPA 安全；更糟糕的是�
 
 #### 密码分组链接模式 (CBC Mode) {#cbc-mode}
 
-在<strong>密码分组链接模式(Cipher Block Chaining, CBC)</strong>中，加密时先均匀选取一个随机初始化向量 $IV \leftarrow \{0,1\}^n$，令 $c_0 := IV$，随后将每个明文块先与前一个密文块异或，再送入分组密码：
+在**密码分组链接模式(Cipher Block Chaining, CBC)**{.marker}中，加密时先均匀选取一个随机初始化向量 $IV \leftarrow \{0,1\}^n$，令 $c_0 := IV$，随后将每个明文块先与前一个密文块异或，再送入分组密码：
 $$c_i := F_k(c_{i-1} \oplus m_i), \quad i = 1, \ldots, \ell.$$
 最终输出密文 $(c_0, c_1, \ldots, c_\ell)$（密文比明文长 $n$ 比特）. 解密时则计算
 $$m_i := F_k^{-1}(c_i) \oplus c_{i-1}, \quad i = 1, \ldots, \ell.$$
@@ -590,7 +590,7 @@ $$c_4 = c_1 \iff m_1 = m_1^0,$$
 
 #### 输出反馈模式 (OFB Mode)
 
-<strong>输出反馈模式(Output Feedback, OFB)</strong>本质上是用分组密码构造流密码后的非同步模式：均匀选取 $IV \leftarrow \{0,1\}^n$，令 $y_0 := IV$，通过不断迭代 $y_i := F_k(y_{i-1})$ 生成伪随机密钥流，再与明文块逐块异或 $c_i := y_i \oplus m_i$，输出密文 $(IV, c_1, \ldots, c_\ell)$.
+**输出反馈模式(Output Feedback, OFB)**{.marker}本质上是用分组密码构造流密码后的非同步模式：均匀选取 $IV \leftarrow \{0,1\}^n$，令 $y_0 := IV$，通过不断迭代 $y_i := F_k(y_{i-1})$ 生成伪随机密钥流，再与明文块逐块异或 $c_i := y_i \oplus m_i$，输出密文 $(IV, c_1, \ldots, c_\ell)$.
 
 <OfbModeDiagram />
 
@@ -598,7 +598,7 @@ $$c_4 = c_1 \iff m_1 = m_1^0,$$
 
 #### 计数器模式 (CTR Mode) {#ctr-mode}
 
-<strong>计数器模式(Counter, CTR)</strong>同样属于非同步流密码模式（与 Construction 3.30 一脉相承）：加密 $\ell < 2^{n/4}$ 个分组的消息时，先均匀选取 $IV \leftarrow \{0,1\}^{3n/4}$，对 $i = 1, 2, \ldots, \ell$ 独立计算密钥流分组
+**计数器模式(Counter, CTR)**{.marker}同样属于非同步流密码模式（与 Construction 3.30 一脉相承）：加密 $\ell < 2^{n/4}$ 个分组的消息时，先均匀选取 $IV \leftarrow \{0,1\}^{3n/4}$，对 $i = 1, 2, \ldots, \ell$ 独立计算密钥流分组
 $$y_i := F_k(IV \| \langle i \rangle), \qquad c_i := y_i \oplus m_i,$$
 其中 $\langle i \rangle$ 为计数器 $i$ 的 $n/4$ 比特编码，最终输出密文 $(IV, c_1, \ldots, c_\ell)$（$IV$ 与计数器的位宽分配只需总和为 $n$，更长的 $IV$ 能换取更好的具体安全界，但会限制单条消息的最大块数）.
 
@@ -617,7 +617,7 @@ CTR 模式兼具几乎所有实用优势：**加密和解密都可以完全并�
    $$\left|\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{LR-cpa}(n) = 1] - \Pr[\text{PrivK}_{\mathcal{A}, \widetilde{\Pi}}^\text{LR-cpa}(n) = 1]\right| \leqslant \text{negl}(n).$$
 2. **纯概率分析**：记第 $i$ 次预言机查询随机抽取的初始化向量为 $IV_i \in \{0,1\}^{3n/4}$，记事件 $\mathsf{repeat}$ 为“存在某两次不同查询 $i \neq j$ 使得 $IV_i = IV_j$”.
    - **若 $\mathsf{repeat}$ 未发生**：所有 $IV_i$ 互不相同，因此不同查询之间送入 $f$ 的输入 $IV_i \| \langle c \rangle$ 绝不相同；而同一次查询内部由于计数器 $\langle 1 \rangle, \langle 2 \rangle, \ldots$ 递增，送入 $f$ 的输入也互不相同. 这意味着**整个实验过程中对真随机函数 $f$ 的所有调用输入全都互不相同**！于是所有密钥流块 $y$ 都是完全独立且均匀随机的比特串，返回的密文与挑战比特 $b$ 完全独立，敌手猜中 $b$ 的概率严格等于 $\dfrac{1}{2}$.
-   - **$\mathsf{repeat}$ 发生的概率**：在大小为 $2^{3n/4}$ 的集合中独立均匀抽取 $q(n)$ 个元素，由生日界引理可知发生碰撞的概率满足
+   - **$\mathsf{repeat}$ 发生的概率**：在大小为 $2^{3n/4}$ 的集合中独立均匀抽取 $q(n)$ 个元素，由附录[生日界引理（Lemma A.15）](appendix.md#birthday-bound)可知发生碰撞的概率满足
      $$\Pr[\mathsf{repeat}] \leqslant \dfrac{q(n)^2}{2^{3n/4 + 1}}.$$
 
 合并两步可得：
@@ -629,7 +629,7 @@ $$\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{LR-cpa}(n) = 1] \leqslant \dfrac{1}{
 
 在实际部署上述分组密码工作模式时，有三个细节尤为关键：
 
-1. **块长度与具体安全界**：从 CTR 模式的界 $\dfrac{q^2}{2^{3n/4+1}}$ 可以看出块长度 $n$ 对具体安全性的决定性影响. 若使用老旧的 $64$ 比特分组密码（$n=64$），大约加密 $q \approx 2^{3n/8} = 2^{24} \approx 1.7 \times 10^7$ 条消息就会大概率发生 $IV$ 碰撞，这在现代高速网络中极易触达；即便对 $n=128$ 的 AES，若要求 $IV$ 碰撞概率不超过 $2^{-32}$，解 $q^2 / 2^{97} \leqslant 2^{-32}$ 也只能用同一密钥安全加密约 $q \approx 2^{32}$ 条消息. 此外，实际分组密码是 PRP 而非真 PRF，将 PRP 当作 PRF 使用（Proposition 3.26）还会引入约 $b^2 / 2^n$ 的生日区分损失（$b$ 为加密的总分组数）.
+1. **块长度与具体安全界**：从 CTR 模式的界 $\dfrac{q^2}{2^{3n/4+1}}$ 可以看出块长度 $n$ 对具体安全性的决定性影响. 若使用老旧的 $64$ 比特分组密码（$n=64$），大约加密 $q \approx 2^{3n/8} = 2^{24} \approx 1.7 \times 10^7$ 条消息就会大概率发生 $IV$ 碰撞（见[生日界](appendix.md#birthday-bound)），这在现代高速网络中极易触达；即便对 $n=128$ 的 AES，若要求 $IV$ 碰撞概率不超过 $2^{-32}$，解 $q^2 / 2^{97} \leqslant 2^{-32}$ 也只能用同一密钥安全加密约 $q \approx 2^{32}$ 条消息. 此外，实际分组密码是 PRP 而非真 PRF，将 PRP 当作 PRF 使用（[Proposition 3.26](#prp-implies-prf) / [Proposition A.16](appendix.md#prp-implies-prf)）还会引入约 $b^2 / 2^n$ 的生日区分损失（$b$ 为加密的总分组数）.
 2. **$IV$ 误用(IV Misuse)的不同后果**：
    - **$IV$ 重复**：对 OFB 和 CTR 这类“流密码型”模式是**灾难性的**——相同的 $IV$ 会产生完全相同的伪随机密钥流，两条密文直接异或就会得到两条明文的异或 $c \oplus c' = m \oplus m'$；而 CBC 模式在 $IV$ 重复时虽然也会泄露前缀是否相同等信息，但一旦从某个块开始明文不同，后续输入给分组密码的值就会迅速发散.
    - **$IV$ 可预测但不重复**（例如用单调递增计数器作为 $IV$）：此时 **CTR 模式依然完全安全**（Theorem 3.33 的证明只要求 $IV$ 互不相同，根本不需要 $IV$ 随机不可预测！），但 **CBC 模式则会彻底崩溃**（正如前面链式 CBC 模式的攻击所示）.
@@ -637,7 +637,7 @@ $$\Pr[\text{PrivK}_{\mathcal{A}, \Pi}^\text{LR-cpa}(n) = 1] \leqslant \dfrac{1}{
 
 ### 基于 Nonce 的加密
 
-既然 CTR 模式实际上只需要“每次加密使用的 $IV$ 绝不重复”，而不需要它真正随机，我们就可以换一种语法来刻画私钥加密，把不重复的临时值 **$\mathsf{nonce}$ (Number used once)** 显式作为加密与解密的输入参数（在实践中可由上层应用通过包序号计数器等方式维护并保证永不重复）：
+既然 CTR 模式实际上只需要“每次加密使用的 $IV$ 绝不重复”，而不需要它真正随机，我们就可以换一种语法来刻画私钥加密，把不重复的临时值 **$\mathsf{nonce}$ (Number used once)**{.marker} 显式作为加密与解密的输入参数（在实践中可由上层应用通过包序号计数器等方式维护并保证永不重复）：
 
 ::: thm Definition 3.34: Nonce-Based Encryption Scheme {#nonce-enc-def}
 一个**基于 Nonce 的私钥加密方案**由三个 PPT 算法 $(\text{Gen}, \text{Enc}, \text{Dec})$ 组成：
